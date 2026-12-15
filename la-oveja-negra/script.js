@@ -1,25 +1,37 @@
-// La Oveja Negra - Interacciones básicas
+// La Oveja Negra · Interacciones
+// Navbar, menú móvil, enlace activo, formulario demo y reveal al hacer scroll.
 (() => {
   const navbar = document.getElementById('navbar');
   const navToggle = document.getElementById('navToggle');
   const navMenu = document.getElementById('navMenu');
-  const navLinks = document.querySelectorAll('.nav-link');
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
   const contactForm = document.getElementById('contactForm');
   const formNote = document.getElementById('formNote');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let formTimer = null;
 
-  // Navbar scroll state
+  // ---------- Navbar: fondo al hacer scroll ----------
+  let ticking = false;
   const onScroll = () => {
-    if (window.scrollY > 24) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
+    navbar.classList.toggle('is-scrolled', window.scrollY > 24);
+    ticking = false;
   };
-
-  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(onScroll);
+      ticking = true;
+    }
+  }, { passive: true });
   onScroll();
 
-  // Mobile menu toggle
+  // ---------- Menú móvil ----------
+  const closeMenu = () => {
+    navMenu.classList.remove('open');
+    navToggle.classList.remove('active');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', 'Abrir menú');
+  };
+
   navToggle.addEventListener('click', () => {
     const isOpen = navMenu.classList.toggle('open');
     navToggle.classList.toggle('active', isOpen);
@@ -27,58 +39,94 @@
     navToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
   });
 
-  // Close menu when clicking a nav link
-  navLinks.forEach((link) => {
-    link.addEventListener('click', () => {
-      navMenu.classList.remove('open');
-      navToggle.classList.remove('active');
-      navToggle.setAttribute('aria-expanded', 'false');
-      navToggle.setAttribute('aria-label', 'Abrir menú');
-    });
-  });
+  navLinks.forEach((link) => link.addEventListener('click', closeMenu));
 
-  // Close menu on outside click
-  document.addEventListener('click', (e) => {
-    const target = e.target;
-    if (!navMenu.contains(target) && !navToggle.contains(target) && navMenu.classList.contains('open')) {
-      navMenu.classList.remove('open');
-      navToggle.classList.remove('active');
-      navToggle.setAttribute('aria-expanded', 'false');
-      navToggle.setAttribute('aria-label', 'Abrir menú');
+  document.addEventListener('click', (event) => {
+    if (
+      navMenu.classList.contains('open') &&
+      !navMenu.contains(event.target) &&
+      !navToggle.contains(event.target)
+    ) {
+      closeMenu();
     }
   });
 
-  // Contact form demo feedback
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const data = new FormData(contactForm);
-    const nombre = (data.get('nombre') || '').toString().trim();
-    formNote.textContent = nombre
-      ? `¡Gracias, ${nombre}! Recibimos tu mensaje. Te contactaremos pronto.`
-      : '¡Gracias! Recibimos tu mensaje. Te contactaremos pronto.';
-    contactForm.reset();
-    setTimeout(() => {
-      formNote.textContent = '';
-    }, 5000);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navMenu.classList.contains('open')) {
+      closeMenu();
+      navToggle.focus();
+    }
   });
 
-  // Reveal on scroll (subtle)
-  const revealTargets = document.querySelectorAll('.menu-card, .feature, .contact-card, .pizza-card, .about-img-main');
-  revealTargets.forEach((el) => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(18px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  window.addEventListener('resize', () => {
+    if (window.matchMedia('(min-width: 861px)').matches) closeMenu();
   });
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-        observer.unobserve(entry.target);
-      }
+  // ---------- Enlace activo según la sección visible ----------
+  if ('IntersectionObserver' in window) {
+    const sections = navLinks
+      .map((link) => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((link) => {
+          const active = link.getAttribute('href') === `#${entry.target.id}`;
+          link.classList.toggle('is-active', active);
+          if (active) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+    sections.forEach((section) => spy.observe(section));
+  }
+
+  // ---------- Formulario (envío simulado de la demo) ----------
+  if (contactForm) {
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(contactForm);
+      const nombre = String(data.get('nombre') || '').trim();
+
+      formNote.textContent = nombre
+        ? `¡Gracias, ${nombre}! Recibimos tu mensaje. Te contactamos pronto.`
+        : '¡Gracias! Recibimos tu mensaje. Te contactamos pronto.';
+      formNote.classList.add('is-visible');
+      contactForm.reset();
+
+      window.clearTimeout(formTimer);
+      formTimer = window.setTimeout(() => {
+        formNote.textContent = '';
+        formNote.classList.remove('is-visible');
+      }, 6000);
     });
-  }, { threshold: 0.12 });
+  }
 
-  revealTargets.forEach((el) => observer.observe(el));
+  // ---------- Reveal al hacer scroll ----------
+  const revealTargets = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && !prefersReduced.matches) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealTargets.forEach((el) => {
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+  }
+
+  // ---------- Enlaces sociales de ejemplo ----------
+  document.querySelectorAll('.social-link').forEach((link) => {
+    link.addEventListener('click', (event) => event.preventDefault());
+  });
 })();

@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0c0b0a" />
-  <meta name="description" content="Catálogo de recortes, servicios y tarifas de NAVAJA NEGRA: fade, undercut, barba, combos y más." />
+  <meta name="theme-color" content="#070708" />
+  <meta name="description" content="Catálogo de recortes, servicios y tarifas de NAVAJA NEGRA: fade, undercut, barba, combos y más. Demo ficticia de barbería en Bucaramanga." />
   <title>Catálogo y tarifas · NAVAJA NEGRA</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070708'/%3E%3Ctext x='30' y='46' font-family='Arial Black,Arial' font-size='36' font-weight='900' fill='%23f2efe6' text-anchor='middle'%3EN%3C/text%3E%3Crect x='46' y='10' width='10' height='10' fill='%23c9241b'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@1&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/estilo.css" />
 </head>
 <body data-page="servicios" data-whatsapp="573000000000" data-direccion="Cra. 15 # 12-34, Centro · Bucaramanga">
@@ -18,29 +20,40 @@
   <div data-site-header></div>
 
   <main id="main">
-    <section class="page-head">
-      <div class="container">
-        <p class="eyebrow reveal">Catálogo del garage · Tarifas</p>
-        <h1 class="reveal">ELIGE TU FILO.</h1>
-        <p class="reveal">
-          Nueve servicios con precio y duración a la vista. Filtra por estilo y aparta tu hora
-          directamente con el botón de cada tarjeta.
-        </p>
-        <div class="page-head__actions reveal">
-          <a class="btn btn--gold" href="citas.html">Ir a reservas <span aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost" href="galeria.html">Ver referencias</a>
+    <section class="page-head" aria-labelledby="catalogo-title">
+      <div class="container page-head__inner">
+        <div class="page-head__title">
+          <p class="eyebrow reveal">Catálogo del garage // Tarifas</p>
+          <h1 class="reveal" id="catalogo-title">Elige tu filo.</h1>
         </div>
+        <div class="page-head__aside reveal">
+          <p>Nueve servicios con precio y duración a la vista. Filtra por estilo y aparta tu hora directo desde la tarjeta que te guste.</p>
+          <div class="page-head__actions">
+            <a class="btn btn--primary" href="citas.html">Ir a reservas <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="galeria.html">Ver referencias</a>
+          </div>
+        </div>
+      </div>
+      <div class="container page-head__meta reveal">
+        <span>09 servicios</span>
+        <span>Precios en COP</span>
+        <span>Sin recargo por reservar</span>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section--tight" aria-labelledby="lista-title">
       <div class="container">
-        <div class="filters reveal" role="group" aria-label="Filtrar servicios">
-          <button class="filter is-active" type="button" data-filter="all">Todos <span aria-hidden="true">09</span></button>
-          <button class="filter" type="button" data-filter="clasicos">Clásicos</button>
-          <button class="filter" type="button" data-filter="modernos">Modernos</button>
-          <button class="filter" type="button" data-filter="barba">Barba</button>
-          <button class="filter" type="button" data-filter="combos">Combos</button>
+        <h2 class="sr-only" id="lista-title">Lista de servicios</h2>
+
+        <div class="catalog-bar reveal">
+          <div class="filters" role="group" aria-label="Filtrar servicios">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Todos <span class="filter__count" data-count="all">09</span></button>
+            <button class="filter" type="button" data-filter="clasicos" aria-pressed="false">Clásicos <span class="filter__count" data-count="clasicos">02</span></button>
+            <button class="filter" type="button" data-filter="modernos" aria-pressed="false">Modernos <span class="filter__count" data-count="modernos">04</span></button>
+            <button class="filter" type="button" data-filter="barba" aria-pressed="false">Barba <span class="filter__count" data-count="barba">02</span></button>
+            <button class="filter" type="button" data-filter="combos" aria-pressed="false">Combos <span class="filter__count" data-count="combos">01</span></button>
+          </div>
+          <p class="catalog-count" id="catalogCount">Mostrando 09 servicios</p>
         </div>
 
         <div class="service-grid" id="serviceGrid" aria-live="polite">
@@ -49,11 +62,14 @@
           </noscript>
         </div>
 
-        <p class="tarifa-nota reveal">
-          <strong>Tarifas de ejemplo.</strong> El precio mostrado es una referencia de la demo e incluye acabado
-          con navaja o tijera, limpieza de cuello y revisión en espejo. Sin arranques en frío: no hay recargo por reservar en línea.
-          Los datos de contacto son marcadores de posición.
-        </p>
+        <div class="tarifa-nota reveal" role="note" aria-label="Nota sobre tarifas">
+          <span class="tarifa-nota__tag">Ojo</span>
+          <p>
+            <strong>Tarifas de ejemplo.</strong> El precio mostrado es una referencia de la demo e incluye acabado
+            con navaja o tijera, limpieza de cuello y revisión en espejo. Sin arranques en frío: no hay recargo por reservar en línea.
+            Los datos de contacto son marcadores de posición.
+          </p>
+        </div>
       </div>
     </section>
   </main>

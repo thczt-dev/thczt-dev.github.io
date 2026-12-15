@@ -1,300 +1,344 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="La Oveja Negra - Pizzería artesanal con sabor auténtico. Pizzas hechas con amor, ingredientes frescos y el toque rebelde que nos hace únicos.">
-  <title>La Oveja Negra | Pizzería Artesanal</title>
+  <meta name="description" content="La Oveja Negra: pizzería artesanal en Bucaramanga con masa hecha a mano, horno caliente y pizzas que se salen del rebaño. Demo ficticia de thc_dev.">
+  <meta name="theme-color" content="#0a0a0b">
+  <title>La Oveja Negra · Pizzería artesanal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- NAVBAR -->
-  <header class="navbar" id="navbar">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ENCABEZADO -->
+  <header class="site-header" id="navbar">
+    <p class="demo-strip">
+      <span class="demo-strip__tag">Demo ficticia</span>
+      <span>Negocio ficticio · Datos de ejemplo</span>
+    </p>
     <div class="container nav-wrap">
-      <a href="#inicio" class="logo" aria-label="La Oveja Negra inicio">
-        <span class="logo-icon" aria-hidden="true">🐑</span>
-        <span class="logo-text">
-          <span class="logo-top">La Oveja</span>
-          <span class="logo-bottom">Negra</span>
+      <a href="#inicio" class="logo" aria-label="La Oveja Negra: ir al inicio">
+        <span class="logo__mark" aria-hidden="true">🐑</span>
+        <span class="logo__text">
+          <span class="logo__top">La Oveja</span>
+          <span class="logo__bottom">Negra</span>
         </span>
       </a>
 
-      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
         <span></span><span></span><span></span>
       </button>
 
-      <nav class="nav-menu" id="navMenu">
+      <nav class="nav-menu" id="navMenu" aria-label="Navegación principal">
         <a href="#inicio" class="nav-link">Inicio</a>
-        <a href="#especialidades" class="nav-link">Especialidades</a>
-        <a href="#nosotros" class="nav-link">Nosotros</a>
-        <a href="#contacto" class="nav-link nav-cta">Pedir ahora</a>
+        <a href="#especialidades" class="nav-link">Menú</a>
+        <a href="#nosotros" class="nav-link">La casa</a>
+        <a href="#contacto" class="nav-link nav-cta">Pedir ahora <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero" id="inicio">
-    <div class="hero-bg"></div>
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">Pizzería artesanal</p>
-        <h1>El sabor que se <span class="highlight">sale del rebaño</span></h1>
-        <p class="hero-desc">
-          En <strong>La Oveja Negra</strong> hacemos pizzas con masa artesanal, ingredientes frescos
-          y una actitud rebelde. Porque lo diferente, sabe mejor.
-        </p>
-        <div class="hero-actions">
-          <a href="#especialidades" class="btn btn-primary">Ver el menú</a>
-          <a href="#contacto" class="btn btn-outline">Contáctanos</a>
+  <main id="contenido" tabindex="-1">
+    <!-- HERO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Pizzería artesanal · Bucaramanga</p>
+          <h1 id="hero-title">El sabor que se <span class="stroke">sale</span> del <span class="highlight">rebaño</span></h1>
+          <p class="hero__desc">
+            Masa amasada a mano, horno bien caliente y combinaciones que no le piden permiso
+            a nadie. En <strong>La Oveja Negra</strong>, lo raro sabe mejor.
+          </p>
+          <div class="hero__actions">
+            <a href="#especialidades" class="btn btn--primary">Ver el menú <span aria-hidden="true">↓</span></a>
+            <a href="#contacto" class="btn btn--ghost">Pedir ahora <span aria-hidden="true">↗</span></a>
+          </div>
+          <ul class="sticker-row" aria-label="Lo que nos define">
+            <li class="sticker">Masa a mano</li>
+            <li class="sticker">Horno caliente</li>
+            <li class="sticker">Cero reglas</li>
+          </ul>
         </div>
-        <div class="hero-stats">
-          <div class="stat">
-            <span class="stat-num">100%</span>
-            <span class="stat-label">Artesanal</span>
-          </div>
-          <div class="stat">
-            <span class="stat-num">+20</span>
-            <span class="stat-label">Recetas únicas</span>
-          </div>
-          <div class="stat">
-            <span class="stat-num">🔥</span>
-            <span class="stat-label">Horno caliente</span>
-          </div>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="pizza-card">
-          <div class="pizza-badge">¡La favorita!</div>
-          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80" alt="Pizza artesanal recién horneada con ingredientes frescos" class="pizza-img">
-          <div class="pizza-card-info">
-            <div>
-              <h3>Negra Especial</h3>
-              <p>La que rompe las reglas</p>
+
+        <div class="hero__visual">
+          <figure class="pizza-card">
+            <span class="pizza-card__tape" aria-hidden="true"></span>
+            <div class="pizza-card__media">
+              <span class="chip chip--red">La de la casa</span>
+              <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80" alt="Pizza artesanal recién horneada con ingredientes frescos" fetchpriority="high" decoding="async">
             </div>
-            <span class="price">$14.900</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="hero-wave" aria-hidden="true">
-      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-        <path d="M0,64 C240,120 480,120 720,88 C960,56 1200,8 1440,24 L1440,120 L0,120 Z" fill="#1a1a1a"></path>
-      </svg>
-    </div>
-  </section>
-
-  <!-- ESPECIALIDADES -->
-  <section class="section section-dark" id="especialidades">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Nuestro menú</p>
-        <h2>Especialidades de la <span class="highlight">casa</span></h2>
-        <p class="section-desc">Pizzas con personalidad propia. Elige tu favorita o atrévete a probar algo nuevo.</p>
-      </div>
-
-      <div class="menu-grid">
-        <article class="menu-card">
-          <div class="menu-img-wrap">
-            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80" alt="Pizza clásica con queso y pepperoni" loading="lazy">
-            <span class="menu-tag">Clásica</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-top">
-              <h3>La Clásica Rebelde</h3>
-              <span class="menu-price">$12.900</span>
-            </div>
-            <p>Salsa de tomate casera, mozzarella, pepperoni y orégano fresco. Simple, pero inolvidable.</p>
-          </div>
-        </article>
-
-        <article class="menu-card featured">
-          <div class="menu-img-wrap">
-            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80" alt="Pizza especial de la casa con ingredientes variados" loading="lazy">
-            <span class="menu-tag hot">★ Favorita</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-top">
-              <h3>Negra Especial</h3>
-              <span class="menu-price">$14.900</span>
-            </div>
-            <p>Nuestra creación estrella: mozzarella, jamón, champiñones, aceitunas y el toque secreto de la casa.</p>
-          </div>
-        </article>
-
-        <article class="menu-card">
-          <div class="menu-img-wrap">
-            <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=700&q=80" alt="Pizza vegetariana con vegetales frescos" loading="lazy">
-            <span class="menu-tag green">Veggie</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-top">
-              <h3>Huerta Negra</h3>
-              <span class="menu-price">$13.500</span>
-            </div>
-            <p>Pimientos, champiñones, cebolla morada, tomate cherry y mozzarella sobre masa artesanal.</p>
-          </div>
-        </article>
-
-        <article class="menu-card">
-          <div class="menu-img-wrap">
-            <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=700&q=80" alt="Pizza de carnes con pepperoni y tocino" loading="lazy">
-            <span class="menu-tag">Carnívora</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-top">
-              <h3>Fuego Rojo</h3>
-              <span class="menu-price">$15.900</span>
-            </div>
-            <p>Pepperoni, tocino, carne molida, jalapeños y extra queso. Para los que no le temen al sabor.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- NOSOTROS -->
-  <section class="section section-light" id="nosotros">
-    <div class="container about-grid">
-      <div class="about-images">
-        <img class="about-img-main" src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=800&q=80" alt="Preparación artesanal de pizza en la cocina" loading="lazy">
-        <div class="about-badge">
-          <span class="about-badge-big">Hecha</span>
-          <span>con amor y actitud</span>
+            <figcaption class="pizza-card__info">
+              <div>
+                <p class="pizza-card__title">Negra Especial</p>
+                <p class="pizza-card__sub">La que rompe el molde</p>
+              </div>
+              <span class="price">$14.900</span>
+            </figcaption>
+          </figure>
+          <p class="hero__stamp" aria-hidden="true"><span>Masa<br>hecha a mano</span> ✦</p>
+          <span class="hero__spark" aria-hidden="true">✦</span>
         </div>
       </div>
-      <div class="about-copy">
-        <p class="eyebrow dark">Nuestra historia</p>
-        <h2>No seguimos la receta, <span class="highlight-red">la reinventamos</span></h2>
-        <p>
-          <strong>La Oveja Negra</strong> nació con una idea simple: hacer pizzas que se sientan diferentes.
-          Somos el lugar donde la tradición se mezcla con la rebeldía, donde cada masa se amasa a mano
-          y cada ingrediente se elige con cuidado.
-        </p>
-        <p>
-          Creemos que la buena comida une a las personas, y que siempre hay espacio para un toque distinto.
-          Aquí no solo vienes a comer: vienes a ser parte del rebaño más rebelde.
-        </p>
-        <div class="about-features">
-          <div class="feature">
-            <span class="feature-icon">🍕</span>
-            <div>
-              <h4>Masa artesanal</h4>
-              <p>Preparada cada día con paciencia y dedicación.</p>
-            </div>
-          </div>
-          <div class="feature">
-            <span class="feature-icon">🌿</span>
-            <div>
-              <h4>Ingredientes frescos</h4>
-              <p>Seleccionamos lo mejor para cada pizza.</p>
-            </div>
-          </div>
-          <div class="feature">
-            <span class="feature-icon">❤️</span>
-            <div>
-              <h4>Hecho con pasión</h4>
-              <p>Cada pizza lleva nuestro toque único.</p>
-            </div>
-          </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span>Masa artesanal</span><span>Horno caliente</span><span>Sin reglas</span><span>La Oveja Negra</span><span>Pizza con actitud</span><span>Bucaramanga</span>
+        </div>
+        <div class="ticker__group">
+          <span>Masa artesanal</span><span>Horno caliente</span><span>Sin reglas</span><span>La Oveja Negra</span><span>Pizza con actitud</span><span>Bucaramanga</span>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- BANNER CTA -->
-  <section class="banner">
-    <div class="container banner-inner">
-      <div>
-        <p class="eyebrow">¿Antojo de pizza?</p>
-        <h2>Tu próxima pizza favorita te está esperando</h2>
+    <!-- MENÚ -->
+    <section class="section menu" id="especialidades" aria-labelledby="menu-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker__num">01</span> El menú</p>
+          <h2 id="menu-title">Especialidades de la casa</h2>
+          <p class="section-desc">Cuatro pizzas con carácter. Pide la tuya o armamos la combinación que se te ocurra.</p>
+        </header>
+
+        <div class="menu-grid">
+          <article class="menu-card" data-reveal>
+            <div class="menu-card__media">
+              <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80" alt="Pizza clásica con queso y pepperoni" loading="lazy" decoding="async">
+              <span class="chip">Clásica</span>
+              <span class="menu-card__num" aria-hidden="true">01</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__top">
+                <h3>La Clásica Rebelde</h3>
+                <span class="menu-card__price">$12.900</span>
+              </div>
+              <p>Salsa de tomate casera, mozzarella, pepperoni y orégano fresco. Simple, directa y difícil de olvidar.</p>
+              <a class="menu-card__link" href="#contacto">Pedir esta <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="menu-card menu-card--featured" data-reveal>
+            <div class="menu-card__media">
+              <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80" alt="Pizza especial de la casa con ingredientes variados" loading="lazy" decoding="async">
+              <span class="chip chip--red">De la casa</span>
+              <span class="menu-card__num" aria-hidden="true">02</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__top">
+                <h3>Negra Especial</h3>
+                <span class="menu-card__price">$14.900</span>
+              </div>
+              <p>Mozzarella, jamón, champiñones, aceitunas y el toque secreto. La que nos representa.</p>
+              <a class="menu-card__link" href="#contacto">Pedir esta <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="menu-card" data-reveal>
+            <div class="menu-card__media">
+              <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=700&q=80" alt="Pizza vegetariana con vegetales frescos" loading="lazy" decoding="async">
+              <span class="chip chip--light">Veggie</span>
+              <span class="menu-card__num" aria-hidden="true">03</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__top">
+                <h3>Huerta Negra</h3>
+                <span class="menu-card__price">$13.500</span>
+              </div>
+              <p>Pimientos, champiñones, cebolla morada, tomate cherry y mozzarella sobre masa artesanal.</p>
+              <a class="menu-card__link" href="#contacto">Pedir esta <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="menu-card" data-reveal>
+            <div class="menu-card__media">
+              <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=700&q=80" alt="Pizza de carnes con pepperoni y tocino" loading="lazy" decoding="async">
+              <span class="chip chip--outline">Picante</span>
+              <span class="menu-card__num" aria-hidden="true">04</span>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__top">
+                <h3>Fuego Rojo</h3>
+                <span class="menu-card__price">$15.900</span>
+              </div>
+              <p>Pepperoni, tocino, carne molida, jalapeños y extra queso. Para los que no le temen al sabor.</p>
+              <a class="menu-card__link" href="#contacto">Pedir esta <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+
+        <p class="fine-print">Precios de ejemplo en pesos colombianos (COP). La carta cambia según el antojo.</p>
       </div>
-      <a href="#contacto" class="btn btn-primary btn-lg">Quiero pedir</a>
-    </div>
-  </section>
+    </section>
 
-  <!-- CONTACTO -->
-  <section class="section section-dark" id="contacto">
-    <div class="container contact-grid">
-      <div class="contact-copy">
-        <p class="eyebrow">Contacto</p>
-        <h2>Ven a conocernos o <span class="highlight">haz tu pedido</span></h2>
-        <p class="section-desc left">Estamos listos para atenderte con la mejor actitud y la pizza más rica.</p>
+    <!-- LA CASA -->
+    <section class="section about" id="nosotros" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <div class="about__media" data-reveal>
+          <figure class="about__photo">
+            <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=800&q=80" alt="Manos preparando la masa de una pizza en la cocina" loading="lazy" decoding="async">
+            <span class="about__tape" aria-hidden="true"></span>
+          </figure>
+          <p class="about__badge" aria-hidden="true"><span class="about__badge-big">Hecha</span> a mano<br>con actitud</p>
+          <span class="about__spark" aria-hidden="true">✦</span>
+        </div>
 
-        <div class="contact-cards">
-          <div class="contact-card">
-            <span class="contact-icon">📍</span>
-            <div>
-              <h4>Ubicación</h4>
-              <p>Tu dirección aquí, Ciudad</p>
-            </div>
-          </div>
-          <div class="contact-card">
-            <span class="contact-icon">🕐</span>
-            <div>
-              <h4>Horarios</h4>
-              <p>Lun - Dom: 12:00 PM - 10:00 PM</p>
-            </div>
-          </div>
-          <div class="contact-card">
-            <span class="contact-icon">📞</span>
-            <div>
-              <h4>Teléfono / WhatsApp</h4>
-              <p>+56 9 1234 5678</p>
-            </div>
-          </div>
+        <div class="about__copy">
+          <p class="kicker kicker--dark"><span class="kicker__num">02</span> La casa</p>
+          <h2 id="about-title">No seguimos la receta: la <span class="mark">reinventamos</span></h2>
+          <p>
+            <strong>La Oveja Negra</strong> nació con una idea sencilla: hacer pizzas que no se
+            sientan como todas. Aquí la masa se estira a mano, el horno no descansa y cada pizza
+            lleva algo que no vas a encontrar en otro lado.
+          </p>
+          <p>
+            Creemos que la buena comida junta gente. Por eso el local es para quedarse, conversar
+            y repetir; y si pides a domicilio, llega con la misma actitud.
+          </p>
+
+          <blockquote class="manifesto">
+            “Si la pizza no te hace levantar una ceja, no es de aquí.”
+            <footer>Manifiesto de la casa</footer>
+          </blockquote>
+
+          <ul class="feature-list">
+            <li class="feature" data-reveal>
+              <span class="feature__num" aria-hidden="true">01</span>
+              <div>
+                <h3>Masa a mano</h3>
+                <p>Fermentada con calma y estirada todos los días.</p>
+              </div>
+            </li>
+            <li class="feature" data-reveal>
+              <span class="feature__num" aria-hidden="true">02</span>
+              <div>
+                <h3>Ingredientes frescos</h3>
+                <p>Elegimos cada cosa que va encima.</p>
+              </div>
+            </li>
+            <li class="feature" data-reveal>
+              <span class="feature__num" aria-hidden="true">03</span>
+              <div>
+                <h3>Actitud propia</h3>
+                <p>Recetas que se salen del molde (y del rebaño).</p>
+              </div>
+            </li>
+          </ul>
         </div>
       </div>
+    </section>
 
-      <form class="contact-form" id="contactForm">
-        <h3>Envíanos un mensaje</h3>
-        <label class="field">
-          <span>Nombre</span>
-          <input type="text" name="nombre" placeholder="Tu nombre" required>
-        </label>
-        <label class="field">
-          <span>Teléfono</span>
-          <input type="tel" name="telefono" placeholder="Tu número de contacto">
-        </label>
-        <label class="field">
-          <span>Mensaje</span>
-          <textarea name="mensaje" rows="4" placeholder="¿Qué se te antoja hoy?" required></textarea>
-        </label>
-        <button type="submit" class="btn btn-primary btn-full">Enviar mensaje</button>
-        <p class="form-note" id="formNote" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
+    <!-- BANNER -->
+    <section class="banner" aria-labelledby="banner-title">
+      <div class="container banner__inner">
+        <div>
+          <p class="kicker">¿Antojo activado?</p>
+          <h2 id="banner-title">Tu próxima pizza favorita no se va a pedir sola.</h2>
+        </div>
+        <a href="#contacto" class="btn btn--dark btn--lg">Quiero pedir <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
 
-  <!-- FOOTER -->
+    <!-- CONTACTO -->
+    <section class="section contact" id="contacto" aria-labelledby="contact-title">
+      <div class="container contact__grid">
+        <div class="contact__copy">
+          <p class="kicker"><span class="kicker__num">03</span> Pedidos</p>
+          <h2 id="contact-title">Cae al local o escríbenos</h2>
+          <p class="section-desc">Estamos listos para atenderte con buena actitud y mejor pizza.</p>
+
+          <ul class="contact-cards">
+            <li class="contact-card" data-reveal>
+              <span class="contact-card__icon" aria-hidden="true">📍</span>
+              <div>
+                <h3>Ubicación</h3>
+                <p>Cra. 00 #00-00 · Bucaramanga</p>
+              </div>
+            </li>
+            <li class="contact-card" data-reveal>
+              <span class="contact-card__icon" aria-hidden="true">🕐</span>
+              <div>
+                <h3>Horario</h3>
+                <p>Lun a dom · 12:00 m. a 10:00 p. m.</p>
+              </div>
+            </li>
+            <li class="contact-card" data-reveal>
+              <span class="contact-card__icon" aria-hidden="true">📞</span>
+              <div>
+                <h3>Teléfono / WhatsApp</h3>
+                <p>+57 300 000 0000 <small>· dato de ejemplo</small></p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="contactForm" data-reveal>
+          <div class="contact-form__head">
+            <h3>Envíanos un mensaje</h3>
+            <p>Cuéntanos qué se te antoja y te respondemos.</p>
+          </div>
+          <label class="field">
+            <span>Nombre</span>
+            <input type="text" name="nombre" placeholder="Tu nombre" autocomplete="name" required>
+          </label>
+          <label class="field">
+            <span>Teléfono <em>(opcional)</em></span>
+            <input type="tel" name="telefono" placeholder="Tu número de contacto" autocomplete="tel" inputmode="tel">
+          </label>
+          <label class="field">
+            <span>Mensaje</span>
+            <textarea name="mensaje" rows="4" placeholder="¿Qué se te antoja hoy?" required></textarea>
+          </label>
+          <button type="submit" class="btn btn--primary btn--full">Enviar mensaje <span aria-hidden="true">↗</span></button>
+          <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <a href="#inicio" class="logo">
-          <span class="logo-icon" aria-hidden="true">🐑</span>
-          <span class="logo-text">
-            <span class="logo-top">La Oveja</span>
-            <span class="logo-bottom">Negra</span>
+    <div class="container footer__top">
+      <div class="footer__brand">
+        <a href="#inicio" class="logo logo--footer" aria-label="La Oveja Negra: volver al inicio">
+          <span class="logo__mark" aria-hidden="true">🐑</span>
+          <span class="logo__text">
+            <span class="logo__top">La Oveja</span>
+            <span class="logo__bottom">Negra</span>
           </span>
         </a>
         <p>Pizzas artesanales con actitud. Diferentes por naturaleza.</p>
+        <p class="footer__place">Bucaramanga, Colombia</p>
       </div>
-      <div class="footer-links">
+
+      <nav class="footer__links" aria-label="Enlaces del pie de página">
         <a href="#inicio">Inicio</a>
         <a href="#especialidades">Menú</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#contacto">Contacto</a>
-      </div>
-      <div class="footer-social">
-        <a href="#" aria-label="Instagram" class="social-link">IG</a>
-        <a href="#" aria-label="Facebook" class="social-link">FB</a>
-        <a href="#" aria-label="WhatsApp" class="social-link">WA</a>
+        <a href="#nosotros">La casa</a>
+        <a href="#contacto">Pedidos</a>
+      </nav>
+
+      <div class="footer__social">
+        <span class="footer__social-label">Síguenos</span>
+        <div class="social-row">
+          <a href="#" class="social-link" aria-label="Instagram (enlace de ejemplo)" title="Enlace de ejemplo">IG</a>
+          <a href="#" class="social-link" aria-label="Facebook (enlace de ejemplo)" title="Enlace de ejemplo">FB</a>
+          <a href="#" class="social-link" aria-label="WhatsApp (enlace de ejemplo)" title="Enlace de ejemplo">WA</a>
+        </div>
       </div>
     </div>
-    <div class="container footer-bottom">
-      <p>&copy; 2026 La Oveja Negra. Todos los derechos reservados.</p>
+
+    <p class="footer__giant" aria-hidden="true">La Oveja Negra</p>
+
+    <div class="container footer__bottom">
+      <p>© 2026 La Oveja Negra · Negocio ficticio, demo de portafolio.</p>
+      <a href="#inicio">Volver arriba ↑</a>
     </div>
   </footer>
 

@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0c0b0a" />
-  <meta name="description" content="Galería de estilos de NAVAJA NEGRA: fade, undercut, clásico, pompadour, barba y herramientas." />
+  <meta name="theme-color" content="#070708" />
+  <meta name="description" content="Galería de estilos de NAVAJA NEGRA: fade, undercut, clásico, pompadour, barba y herramientas. Ilustraciones SVG originales de una barbería ficticia." />
   <title>Galería · NAVAJA NEGRA</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070708'/%3E%3Ctext x='30' y='46' font-family='Arial Black,Arial' font-size='36' font-weight='900' fill='%23f2efe6' text-anchor='middle'%3EN%3C/text%3E%3Crect x='46' y='10' width='10' height='10' fill='%23c9241b'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@1&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/estilo.css" />
 </head>
 <body data-page="galeria" data-whatsapp="573000000000" data-direccion="Cra. 15 # 12-34, Centro · Bucaramanga">
@@ -18,24 +20,30 @@
   <div data-site-header></div>
 
   <main id="main">
-    <section class="page-head">
-      <div class="container">
-        <p class="eyebrow reveal">Galería</p>
-        <h1 class="reveal">ESTILOS DEL GARAGE.</h1>
-        <p class="reveal">
-          Diez ilustraciones originales creadas en SVG para esta demo: cortes, barbas,
-          una café racer y su casco. Sirven para elegir estilo sin usar fotos de clientes reales.
-          Pulsa cualquiera para ampliarla.
-        </p>
-        <div class="page-head__actions reveal">
-          <a class="btn btn--gold" href="servicios.html">Ver tarifas <span aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost" href="citas.html">Reservar cita</a>
+    <section class="page-head" aria-labelledby="galeria-title">
+      <div class="container page-head__inner">
+        <div class="page-head__title">
+          <p class="eyebrow reveal">Galería // Archivo del taller</p>
+          <h1 class="reveal" id="galeria-title">Estilos del garage.</h1>
         </div>
+        <div class="page-head__aside reveal">
+          <p>Diez ilustraciones originales en SVG creadas para esta demo: cortes, barbas, una café racer y su casco. Elige referencia sin usar fotos de clientes reales. Pulsa cualquiera para ampliarla.</p>
+          <div class="page-head__actions">
+            <a class="btn btn--primary" href="servicios.html">Ver tarifas <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="citas.html">Reservar cita</a>
+          </div>
+        </div>
+      </div>
+      <div class="container page-head__meta reveal">
+        <span>10 piezas</span>
+        <span>Ilustración SVG</span>
+        <span>Sin fotos de clientes</span>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section--tight" aria-labelledby="archivo-title">
       <div class="container">
+        <h2 class="sr-only" id="archivo-title">Archivo de ilustraciones</h2>
         <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
       </div>
     </section>
@@ -47,11 +55,19 @@
     <div class="lightbox__box" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
       <div class="lightbox__bar">
         <strong id="lightboxTitle">Estilo</strong>
-        <button type="button" id="lightboxClose" aria-label="Cerrar imagen">×</button>
+        <div class="lightbox__tools">
+          <span class="lightbox__count" id="lightboxCount">01 / 10</span>
+          <button type="button" id="lightboxClose" aria-label="Cerrar imagen">×</button>
+        </div>
       </div>
-      <img id="lightboxImg" src="assets/fade.svg" alt="" />
+      <div class="lightbox__stage">
+        <img id="lightboxImg" src="assets/fade.svg" alt="" />
+      </div>
       <div class="lightbox__foot">
-        <span id="lightboxMeta">Ilustración · NAVAJA NEGRA</span>
+        <div class="lightbox__meta-group">
+          <span id="lightboxMeta">Ilustración · NAVAJA NEGRA</span>
+          <span class="lightbox__keys" aria-hidden="true">← → navegar · Esc cerrar</span>
+        </div>
         <div class="lightbox__nav">
           <button type="button" id="lightboxPrev" aria-label="Imagen anterior">←</button>
           <button type="button" id="lightboxNext" aria-label="Imagen siguiente">→</button>

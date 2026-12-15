@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="La historia de Sabor & Punto: una cocina de mesa en Bucaramanga nacida para compartir." />
-  <meta name="theme-color" content="#fbf7f0" />
+  <meta name="description" content="La historia de Sabor & Punto: una cocina de mesa en Bucaramanga nacida para compartir. Sitio demo del portafolio thc.dev." />
+  <meta name="theme-color" content="#120d09" />
   <title>Historia · Sabor &amp; Punto</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body data-page="historia" data-whatsapp="573000000000" data-whatsapp-name="Sabor &amp; Punto">
@@ -21,66 +21,106 @@
     <!-- ============ INTRO ============ -->
     <section class="page-intro">
       <div class="wrap">
-        <span class="ornament" aria-hidden="true">❧</span>
-        <p class="eyebrow">Un poco de historia</p>
+        <div class="page-intro__stickers" aria-hidden="true">
+          <span class="sticker sticker--orange sticker--tilt-l">Desde 2024</span>
+          <span class="sticker sticker--cream sticker--tilt-r">Cocina de mesa</span>
+        </div>
+        <p class="eyebrow">La casa</p>
         <h1>Nacimos para <em>compartir</em></h1>
-        <p class="section-lead">La comida rica sabe mejor cuando se comparte. Esa es la idea que sigue guiando nuestra cocina.</p>
+        <p class="section-lead">Una historia sencilla: una mesa grande, una cocina pequeña y las ganas de que nadie coma solo.</p>
       </div>
     </section>
 
     <!-- ============ RELATO ============ -->
     <section class="section story">
       <div class="wrap story__inner">
-        <div class="story__image reveal">
-          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Mesa servida para compartir" loading="lazy" />
-          <span class="story__label">nuestra mesa</span>
-        </div>
-        <div class="section-head reveal">
+        <figure class="story__image reveal">
+          <span class="sticker sticker--orange story__meta" aria-hidden="true">Bucaramanga</span>
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Mesa servida para compartir en el restaurante" loading="lazy" />
+          <figcaption class="story__label">nuestra mesa ✳</figcaption>
+        </figure>
+
+        <div class="section-head section-head--left reveal">
           <span class="ornament" aria-hidden="true">❧</span>
           <p class="eyebrow">El origen</p>
           <h2>Una mesa, <em>muchas historias</em></h2>
-          <p class="section-lead">Sabor &amp; Punto empezó con una mesa grande, una cocina pequeña y la costumbre de cocinar para los demás. Seguimos haciéndolo con la misma calma del primer día.</p>
-          <p class="section-lead">Nada de fórmulas complicadas: ingredientes frescos, recetas de casa y el gusto de saber que vuelves.</p>
+          <p class="section-lead">Sabor &amp; Punto empezó en el centro de Bucaramanga con una mesa prestada, una olla grande y la costumbre de cocinar para quien llegara. No había carta infinita ni pretensiones: había comida honesta y sillas para todos.</p>
+          <p class="section-lead">Hoy seguimos con la misma medida: porciones que llenan, recetas de casa y un WhatsApp que contesta. Si vienes, te recibimos. Si pides, te llevamos.</p>
           <a href="ubicacion.html" class="text-link">Ven a conocernos <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
 
-    <!-- ============ LÍNEA DE TIEMPO ============ -->
-    <section class="section hitos">
+    <!-- ============ LO QUE NOS IMPORTA ============ -->
+    <section class="section values" aria-labelledby="valuesTitle">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="ornament" aria-hidden="true">✳</span>
-          <p class="eyebrow">Nuestro camino</p>
-          <h2>Paso a <em>paso</em></h2>
+          <span class="eyebrow">Lo que nos importa</span>
+          <h2 id="valuesTitle">Tres cosas que <em>no</em> negociamos</h2>
+          <p class="section-lead">No son promesas de vitrina. Son la forma en que trabajamos todos los días.</p>
+        </div>
+
+        <div class="value-grid">
+          <article class="value-card reveal">
+            <div class="value-card__icon" aria-hidden="true">◷</div>
+            <h3>Cocinar despacio</h3>
+            <p>El guiso no se apura y el cliente tampoco. Preferimos que salga bien a que salga ya.</p>
+          </article>
+          <article class="value-card reveal">
+            <div class="value-card__icon" aria-hidden="true">✳</div>
+            <h3>Servir de verdad</h3>
+            <p>Sin letra menuda: si algo no hay, te lo decimos. Si algo tarda, te avisamos.</p>
+          </article>
+          <article class="value-card reveal">
+            <div class="value-card__icon" aria-hidden="true">❧</div>
+            <h3>Abrir la mesa</h3>
+            <p>La casa es de quien llega: familias, parceros y gente de paso. Acá siempre hay una silla más.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LÍNEA DE TIEMPO ============ -->
+    <section class="section hitos" aria-labelledby="hitosTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Nuestro camino</span>
+          <h2 id="hitosTitle">Paso a <em>paso</em></h2>
+          <p class="section-lead">Sin afán y sin atajos. Así ha crecido la casa.</p>
         </div>
 
         <div class="timeline">
           <article class="timeline-item reveal">
             <span class="timeline-item__year">2024</span>
-            <h3>La primera mesa</h3>
-            <p>Una cocina pequeña en el centro de Bucaramanga y recetas que venían de casa.</p>
+            <div class="timeline-item__body">
+              <h3>La primera mesa</h3>
+              <p>Una cocina pequeña en el centro, una carta corta y el hábito de recibir a todo el que llegara. Lo que faltaba en espacio sobraba en ganas.</p>
+            </div>
           </article>
           <article class="timeline-item reveal">
             <span class="timeline-item__year">2025</span>
-            <h3>Más platos, misma calma</h3>
-            <p>Creció la carta, llegaron los postres caseros y el domicilio pasó a ser parte del día a día.</p>
+            <div class="timeline-item__body">
+              <h3>La carta creció</h3>
+              <p>Llegaron los postres caseros, el domicilio se volvió rutina y el WhatsApp dejó de ser un experimento. Más platos, la misma calma.</p>
+            </div>
           </article>
           <article class="timeline-item reveal">
             <span class="timeline-item__year">Hoy</span>
-            <h3>Siempre en compañía</h3>
-            <p>Seguimos cocinando para quienes vuelven y para los que llegan por primera vez.</p>
+            <div class="timeline-item__body">
+              <h3>Siempre en compañía</h3>
+              <p>Seguimos cocinando para quienes vuelven y para quienes llegan por primera vez. La mesa está abierta; siéntate donde quieras.</p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ============ GALERÍA ============ -->
-    <section class="gallery" aria-label="Fotografías del restaurante">
+    <section class="gallery" aria-label="Fotografías de la cocina">
       <div class="wrap gallery__inner">
-        <figure class="reveal"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80" alt="Salón del restaurante" loading="lazy" /><figcaption>La mesa</figcaption></figure>
-        <figure class="reveal"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=80" alt="Cocina del restaurante" loading="lazy" /><figcaption>La cocina</figcaption></figure>
-        <figure class="reveal"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80" alt="Postre casero" loading="lazy" /><figcaption>El final feliz</figcaption></figure>
+        <figure class="reveal"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80" alt="Empanadas recién hechas en la cocina" loading="lazy" /><figcaption>Lo que sale de la olla</figcaption></figure>
+        <figure class="reveal"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Sopa caliente servida en la mesa" loading="lazy" /><figcaption>Para empezar</figcaption></figure>
+        <figure class="reveal"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=700&q=80" alt="Postre casero con caramelo" loading="lazy" /><figcaption>El final feliz</figcaption></figure>
       </div>
     </section>
 
@@ -89,7 +129,7 @@
         <span class="ornament" aria-hidden="true">❧</span>
         <h2>Haz parte de la historia</h2>
         <p>Empieza con un plato y termina con una conversación.</p>
-        <a href="carta.html" class="btn btn--light">Ver la carta ↗</a>
+        <a href="carta.html" class="btn btn--light">Ver la carta <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>

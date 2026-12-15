@@ -25,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const filterBtns   = document.querySelectorAll(".filter");
   const products     = document.querySelectorAll(".product-card");
   const noResults    = document.getElementById("noResults");
+  const productCount = document.getElementById("productCount");
   const newsletter   = document.getElementById("newsletterForm");
   const formMsg      = document.getElementById("formMsg");
   const toast        = document.getElementById("toast");
@@ -37,10 +38,17 @@ document.addEventListener("DOMContentLoaded", () => {
     maximumFractionDigits: 0
   });
 
-  // El carrito se guarda en memoria: { nombre: { name, price, image, qty } }
+  // El carrito vive en memoria: clave "nombre__talla" -> { name, price, size, image, qty }
   const cart = {};
 
   let toastTimer;
+
+  // Escapa texto antes de inyectarlo en HTML
+  const escapeAttr = (value) => String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
 
   /* -------------------------------------------------------
      2. Header: sombra al hacer scroll
@@ -70,29 +78,45 @@ document.addEventListener("DOMContentLoaded", () => {
     link.addEventListener("click", () => setMenu(false));
   });
 
+  // Cerrar el menú al tocar fuera de él
+  document.addEventListener("click", (event) => {
+    if (!mainNav.classList.contains("is-open")) return;
+    if (event.target.closest("#mainNav") || event.target.closest("#menuToggle")) return;
+    setMenu(false);
+  });
+
   /* -------------------------------------------------------
      4. Carrito: abrir / cerrar
      ------------------------------------------------------- */
   function setCart(open) {
     cartDrawer.classList.toggle("is-open", open);
-    cartOverlay.hidden = false;
-    // Pequeño retraso para que la transición de opacity se vea
-    requestAnimationFrame(() => cartOverlay.classList.toggle("is-visible", open));
     cartDrawer.setAttribute("aria-hidden", String(!open));
+    cartDrawer.toggleAttribute("inert", !open);
     cartToggle.setAttribute("aria-expanded", String(open));
     document.body.classList.toggle("no-scroll", open);
 
-    if (!open) {
-      cartOverlay.addEventListener("transitionend", () => {
-        if (!cartDrawer.classList.contains("is-open")) cartOverlay.hidden = true;
-      }, { once: true });
-    }
+    // El resto de la página queda inerte mientras el carrito está abierto
+    document.querySelectorAll(".site-header, main, .site-footer").forEach((region) => {
+      region.toggleAttribute("inert", open);
+    });
 
     if (open) {
+      setMenu(false);
+      cartOverlay.hidden = false;
+      // Pequeño retraso para que la transición de opacity se vea
+      requestAnimationFrame(() => cartOverlay.classList.add("is-visible"));
       cartClose.focus();
-    } else {
-      cartToggle.focus();
+      return;
     }
+
+    cartOverlay.classList.remove("is-visible");
+    const hideOverlay = () => {
+      if (!cartDrawer.classList.contains("is-open")) cartOverlay.hidden = true;
+    };
+    cartOverlay.addEventListener("transitionend", hideOverlay, { once: true });
+    // Respaldo por si no hay transición (p. ej. preferencia de menos movimiento)
+    setTimeout(hideOverlay, 450);
+    cartToggle.focus();
   }
 
   cartToggle.addEventListener("click", () => setCart(true));
@@ -106,6 +130,26 @@ document.addEventListener("DOMContentLoaded", () => {
     else if (mainNav.classList.contains("is-open")) setMenu(false);
   });
 
+  // Mantiene el foco dentro del carrito mientras está abierto
+  cartDrawer.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+    const focusable = Array.from(
+      cartDrawer.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])')
+    ).filter((el) => el.offsetParent !== null);
+    if (!focusable.length) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
   /* -------------------------------------------------------
      5. Carrito: agregar, cambiar cantidad, eliminar
      ------------------------------------------------------- */
@@ -113,70 +157,84 @@ document.addEventListener("DOMContentLoaded", () => {
     toast.textContent = message;
     toast.classList.add("is-visible");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2400);
+    toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2600);
   }
 
-  function addToCart(product) {
+  function addToCart(product, size) {
     const { name, price, image } = product.dataset;
-    if (cart[name]) {
-      cart[name].qty += 1;
+    const key = `${name}__${size}`;
+
+    if (cart[key]) {
+      cart[key].qty += 1;
     } else {
-      cart[name] = { name, price: Number(price), image, qty: 1 };
+      cart[key] = { name, price: Number(price), size, image, qty: 1 };
     }
     renderCart();
-    showToast(`${name} agregado al carrito`);
+    showToast(`${name} · Talla ${size} agregado al carrito`);
   }
 
-  function updateQty(name, delta) {
-    if (!cart[name]) return;
-    cart[name].qty += delta;
-    if (cart[name].qty <= 0) delete cart[name];
+  function updateQty(key, delta) {
+    if (!cart[key]) return;
+    cart[key].qty += delta;
+    if (cart[key].qty <= 0) delete cart[key];
     renderCart();
   }
 
   function renderCart() {
     const items = Object.values(cart);
-    const totalQty  = items.reduce((sum, item) => sum + item.qty, 0);
+    const totalQty = items.reduce((sum, item) => sum + item.qty, 0);
     const totalPrice = items.reduce((sum, item) => sum + item.price * item.qty, 0);
 
-    cartCountEl.textContent  = totalQty;
+    cartCountEl.textContent = totalQty;
     cartCountTxt.textContent = `(${totalQty})`;
-    cartTotalEl.textContent  = money.format(totalPrice);
-    checkoutBtn.disabled     = items.length === 0;
-    checkoutBtn.style.opacity = items.length === 0 ? "0.5" : "1";
+    cartTotalEl.textContent = money.format(totalPrice);
+    checkoutBtn.disabled = items.length === 0;
+
+    // Pequeño rebote del contador al cambiar
+    cartCountEl.classList.remove("is-pop");
+    void cartCountEl.offsetWidth;
+    if (totalQty > 0) cartCountEl.classList.add("is-pop");
 
     if (items.length === 0) {
       cartItemsEl.innerHTML = `
         <div class="cart-empty">
           <span aria-hidden="true">◯</span>
           <p>Tu carrito está vacío.</p>
-          <small>¡Explora el catálogo y encuentra tu próxima prenda favorita!</small>
+          <small>Explora el catálogo y arma tu próximo outfit.</small>
         </div>`;
+      if (cartDrawer.classList.contains("is-open") && document.activeElement === document.body) {
+        cartClose.focus();
+      }
       return;
     }
 
-    cartItemsEl.innerHTML = items.map((item) => `
-      <div class="cart-item">
-        <img src="${item.image}" alt="" />
-        <div>
-          <div class="cart-item__name">${item.name}</div>
-          <div class="cart-item__price">${money.format(item.price)}</div>
-          <div class="cart-item__qty">
-            <button type="button" data-qty="-1" data-name="${item.name.replace(/"/g, "&quot;")}" aria-label="Quitar una unidad de ${item.name}">−</button>
-            <span>${item.qty}</span>
-            <button type="button" data-qty="1" data-name="${item.name.replace(/"/g, "&quot;")}" aria-label="Agregar una unidad de ${item.name}">+</button>
+    cartItemsEl.innerHTML = items.map((item) => {
+      const key = `${item.name}__${item.size}`;
+      const safeKey = escapeAttr(key);
+      const safeName = escapeAttr(item.name);
+      return `
+        <div class="cart-item">
+          <img src="${item.image}" alt="" />
+          <div class="cart-item__info">
+            <div class="cart-item__name">${safeName}</div>
+            <div class="cart-item__meta">Talla ${escapeAttr(item.size)}</div>
+            <div class="cart-item__price">${money.format(item.price)}</div>
+            <div class="cart-item__qty">
+              <button type="button" data-qty="-1" data-key="${safeKey}" aria-label="Quitar una unidad de ${safeName}, talla ${escapeAttr(item.size)}">−</button>
+              <span>${item.qty}</span>
+              <button type="button" data-qty="1" data-key="${safeKey}" aria-label="Agregar una unidad de ${safeName}, talla ${escapeAttr(item.size)}">+</button>
+            </div>
           </div>
-        </div>
-        <button class="cart-item__remove" type="button" data-remove="${item.name.replace(/"/g, "&quot;")}" aria-label="Eliminar ${item.name} del carrito">&times;</button>
-      </div>
-    `).join("");
+          <button class="cart-item__remove" type="button" data-remove="${safeKey}" aria-label="Eliminar ${safeName}, talla ${escapeAttr(item.size)}, del carrito">&times;</button>
+        </div>`;
+    }).join("");
   }
 
   // Delegación de eventos: escuchamos los botones dentro del carrito
   cartItemsEl.addEventListener("click", (event) => {
     const qtyBtn = event.target.closest("[data-qty]");
     if (qtyBtn) {
-      updateQty(qtyBtn.dataset.name, Number(qtyBtn.dataset.qty));
+      updateQty(qtyBtn.dataset.key, Number(qtyBtn.dataset.qty));
       return;
     }
     const removeBtn = event.target.closest("[data-remove]");
@@ -187,15 +245,50 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Botones "+" de cada tarjeta
+  // Tallas + botón "+" de cada tarjeta
   products.forEach((card) => {
-    const btn = card.querySelector("[data-add-to-cart]");
-    btn.addEventListener("click", () => addToCart(card));
+    const sizeBtns = card.querySelectorAll(".size");
+
+    sizeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sizeBtns.forEach((other) => {
+          const active = other === btn;
+          other.classList.toggle("is-active", active);
+          other.setAttribute("aria-pressed", String(active));
+        });
+      });
+    });
+
+    const addBtn = card.querySelector("[data-add-to-cart]");
+    addBtn.addEventListener("click", () => {
+      const activeSize = card.querySelector(".size.is-active");
+      addToCart(card, activeSize ? activeSize.dataset.size : "Única");
+    });
   });
 
+  // Checkout de ejemplo: arma el pedido y lo abre en WhatsApp
   checkoutBtn.addEventListener("click", () => {
-    const total = Object.values(cart).reduce((sum, item) => sum + item.price * item.qty, 0);
-    showToast(`Pedido de ${money.format(total)} listo (demo)`);
+    const items = Object.values(cart);
+    if (!items.length) return;
+
+    const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+    const lines = items.map((item) =>
+      `• ${item.name} | Talla ${item.size} | x${item.qty} | ${money.format(item.price * item.qty)}`
+    );
+    const message = [
+      "Hola NKS ⚡ Quiero hacer este pedido:",
+      ...lines,
+      `Total: ${money.format(total)}`,
+      "",
+      "Pedido de demostración: NKS es una marca ficticia, no es una compra real."
+    ].join("\n");
+
+    window.open(
+      `https://wa.me/573000000000?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+    showToast(`Pedido por ${money.format(total)} abierto en WhatsApp (demo)`);
   });
 
   renderCart(); // estado inicial
@@ -203,6 +296,8 @@ document.addEventListener("DOMContentLoaded", () => {
   /* -------------------------------------------------------
      6. Filtros del catálogo
      ------------------------------------------------------- */
+  productCount.textContent = `${products.length} ${products.length === 1 ? "pieza" : "piezas"}`;
+
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const filter = btn.dataset.filter;
@@ -221,6 +316,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       noResults.hidden = visibleCount > 0;
+      productCount.textContent = `${visibleCount} ${visibleCount === 1 ? "pieza" : "piezas"}`;
     });
   });
 
@@ -237,9 +333,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     formMsg.className = "form-msg";
     emailInput.classList.remove("is-invalid");
+    emailInput.removeAttribute("aria-invalid");
 
     if (!isValid) {
       emailInput.classList.add("is-invalid");
+      emailInput.setAttribute("aria-invalid", "true");
       formMsg.textContent = "Por favor ingresa un correo válido.";
       formMsg.classList.add("is-error");
       emailInput.focus();

@@ -22,6 +22,18 @@
   <meta name="twitter:description" content="thc_dev — portafolio de desarrollo web. Demos de páginas para negocios y comunidades, hechas en Bucaramanga." />
   <meta name="twitter:image" content="https://thczt-dev.github.io/preview.jpg?v=2" />
   <title>thc_dev ✦ Portafolio</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "thc_dev",
+      "jobTitle": "Desarrollador web",
+      "email": "thczt.dev@gmail.com",
+      "url": "https://thczt-dev.github.io/",
+      "address": { "@type": "PostalAddress", "addressLocality": "Bucaramanga", "addressCountry": "CO" }
+    }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2307080a'/%3E%3Ctext x='32' y='47' font-size='42' text-anchor='middle' fill='%23d6e6ff'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -708,9 +720,86 @@
     footer summary { cursor: pointer; color: var(--violet); }
     footer code { font-family: "VT323", monospace; color: var(--gold); }
 
+    /* ---------- refinamientos ---------- */
+    @media (max-width: 1024px) {
+      html { scroll-padding-top: 134px; }
+      .site-header__in { flex-wrap: wrap; gap: 10px; padding-top: 8px; }
+      .brand small { display: none; }
+      .nav {
+        order: 3; display: flex; width: 100%; gap: 18px;
+        overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+        padding: 9px 0 8px; border-top: 1px solid var(--line);
+      }
+      .nav::-webkit-scrollbar { display: none; }
+      .nav a {
+        display: inline-flex; align-items: center; min-height: 38px;
+        padding: 8px 2px; white-space: nowrap; font-size: .68rem;
+      }
+      .sound-btn { min-height: 38px; padding: 6px 12px; font-size: .75rem; }
+    }
+    .marquee {
+      overflow: hidden; border-block: 1px solid var(--line); padding: 11px 0;
+      background: linear-gradient(90deg, rgba(169,199,245,.10), rgba(7,8,10,.55) 35%, rgba(169,199,245,.07));
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    }
+    .marquee__track {
+      display: flex; width: max-content;
+      animation: marquee 30s linear infinite;
+      font: 400 1.05rem/1 "VT323", monospace;
+      letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
+    }
+    .marquee__track span { white-space: nowrap; padding-right: 22px; }
+    .marquee__track span:nth-child(even) { color: var(--pink); }
+    @keyframes marquee { to { transform: translate3d(-25%, 0, 0); } }
+
+    /* servicios en dos columnas: catálogo + presupuesto */
+    .servicios__layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+    .servicios__side { position: sticky; top: 90px; display: grid; gap: 14px; min-width: 0; }
+    .servicios__side .solicitud { margin-top: 0; }
+    .servicios__side .condiciones { margin-top: 0; }
+
+    /* cabecera con estado */
+    .site-header { transition: background .25s, box-shadow .25s; }
+    .site-header.is-scrolled { background: rgba(7,8,10,.96); box-shadow: 0 14px 34px rgba(0,0,0,.5); }
+    .nav a { position: relative; }
+    .nav a.is-active { color: var(--pink); text-shadow: 0 0 14px rgba(214,230,255,.35); }
+    .nav a.is-active::after {
+      content: "✦"; position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%);
+      font-size: .6rem; color: var(--pink);
+    }
+
+    /* botones con sombra dura */
+    .btn--primary { box-shadow: 4px 4px 0 rgba(169,199,245,.28), 0 12px 30px rgba(169,199,245,.16); }
+    .btn--primary:hover { transform: translate(-1px, -3px); box-shadow: 6px 6px 0 rgba(169,199,245,.30), 0 16px 36px rgba(169,199,245,.2); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: none !important; }
+
+    /* polaroid con vida */
+    .photo-polaroid { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+    .photo-polaroid--hero:hover { transform: rotate(-1.4deg) scale(1.012); }
+    .sticker { transition: transform .25s ease; }
+    .sticker:hover { transform: rotate(0deg) scale(1.06); }
+
+    /* tarjetas */
+    .project-card h3 { font-size: clamp(1.45rem, 2.1vw, 1.7rem); }
+    .video-card { transition: border-color .2s, transform .2s; }
+    .video-card:hover { border-color: var(--violet); transform: translateY(-3px); }
+    .video-card figcaption strong { letter-spacing: .08em; }
+
+    /* entrada suave de bloques */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .5s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
+    .reveal.is-in { opacity: 1; transform: none; }
+
+    /* detalle de sección */
+    .section__head .eyebrow { display: inline-flex; align-items: center; gap: 8px; }
+    .section__head .eyebrow::after { content: ""; width: 34px; height: 1px; background: currentColor; opacity: .5; }
+    .section__head h2 { text-wrap: balance; }
+
     @media (max-width: 900px) {
       .about, .contact__box { grid-template-columns: 1fr; }
       .paquetes__grid { grid-template-columns: 1fr; }
+      .servicios__layout { grid-template-columns: 1fr; }
+      .servicios__side { position: static; }
       .proceso__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hero__grid { grid-template-columns: 1fr; gap: 26px; }
       .hero__copy { display: contents; }
@@ -721,6 +810,7 @@
       .contact__stamp { justify-self: center; }
       .hero__extras { margin-top: 20px; gap: 8px 10px; }
       .hero__extras .sticker, .hero__counter { font-size: .78rem; }
+      .marquee__track { font-size: .92rem; animation-duration: 22s; }
     }
     @media (max-width: 700px) {
       /* El header es fijo: dejamos sitio para que las anclas no queden tapadas. */
@@ -828,6 +918,8 @@
       *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
       .project-card { transform: none !important; }
       .sparkles { display: none; }
+      .marquee__track { animation: none; }
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
@@ -846,11 +938,11 @@
       </a>
       <nav class="nav" aria-label="Menú principal">
         <a href="#proyectos">proyectos</a>
+        <a href="#videos">videos</a>
         <a href="#servicios">servicios</a>
-        <a href="#como-trabajamos">cómo trabajamos</a>
-        <a href="#preguntas">preguntas</a>
+        <a href="#como-trabajamos">proceso</a>
         <a href="#sobre-mi">sobre mí</a>
-        <a href="#terminal">terminal</a>
+        <a href="#preguntas">preguntas</a>
         <a href="#contacto">contacto</a>
       </nav>
       <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" data-texto="ui.sonidoOff">♫ sonido: OFF</button>
@@ -873,10 +965,10 @@
               <button class="btn btn--ghost" id="aboutBtn" type="button" data-texto="hero.btn2">¿QUIÉN ES ESTE RANDOM? ✕</button>
             </div>
             <div class="hero__meta">
-              <span><b>06</b> <span data-texto="hero.meta1">proyectos y experimentos</span></span>
-              <span><b>04</b> <span data-texto="hero.meta2">demostraciones comerciales</span></span>
-              <span><b>01</b> <span data-texto="hero.meta3">proyecto educativo</span></span>
-              <span><b>01</b> <span data-texto="hero.meta5">herramienta en desarrollo</span></span>
+              <span><b data-count-for="all">06</b> <span data-texto="hero.meta1">proyectos y experimentos</span></span>
+              <span><b data-count-for="negocios">04</b> <span data-texto="hero.meta2">demostraciones comerciales</span></span>
+              <span><b data-count-for="comunidad">01</b> <span data-texto="hero.meta3">proyecto educativo</span></span>
+              <span><b data-count-for="herramientas">01</b> <span data-texto="hero.meta5">herramienta en desarrollo</span></span>
             </div>
           </div>
         </div>
@@ -901,6 +993,9 @@
       </div>
 
     </section>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marqueeTrack"><span data-texto="marquee.texto">PÁGINAS WEB ✦ MENÚS QR ✦ CATÁLOGOS ✦ RESERVAS ✦ VIDEOS PARA REDES ✦ DISEÑO Y CÓDIGO ✦ BUCARAMANGA</span></div>
+    </div>
   <div class="checker" aria-hidden="true"></div>
 
     <section class="section container" id="proyectos">
@@ -930,6 +1025,56 @@
       </div>
     </section>
 
+    <section class="section container" id="videos">
+      <div class="section__head">
+        <p class="eyebrow" data-texto="videos.etiqueta">// también en video</p>
+        <h2 data-texto="videos.titulo">TAMBIÉN HAGO VIDEOS</h2>
+        <p class="section__sub" data-texto="videos.texto">Videos cortos para redes (TikTok, Reels) con el mismo enfoque de las páginas: contar el problema, mostrar la solución y cerrar con una idea clara. Estos son algunos ejemplos, hechos por mí:</p>
+      </div>
+      <div class="videos__grid">
+        <figure class="video-card">
+          <video controls preload="none" playsinline poster="videos/posters/menu-qr.jpg" src="videos/menu-qr.mp4" aria-label="Ejemplo de video: menú QR para restaurantes"></video>
+          <figcaption><strong data-texto="videos.1.nombre">MENÚ QR</strong><span data-texto="videos.1.tipo">publicidad</span></figcaption>
+        </figure>
+        <figure class="video-card">
+          <video controls preload="none" playsinline poster="videos/posters/detras-thc-dev.jpg" src="videos/detras-thc-dev.mp4" aria-label="Ejemplo de video: detrás de thc_dev"></video>
+          <figcaption><strong data-texto="videos.2.nombre">DETRÁS DE THC_DEV</strong><span data-texto="videos.2.tipo">proceso</span></figcaption>
+        </figure>
+        <figure class="video-card">
+          <video controls preload="none" playsinline poster="videos/posters/antes-despues.jpg" src="videos/antes-despues.mp4" aria-label="Ejemplo de video: antes y después de una página"></video>
+          <figcaption><strong data-texto="videos.3.nombre">ANTES Y DESPUÉS</strong><span data-texto="videos.3.tipo">demo</span></figcaption>
+        </figure>
+        <figure class="video-card">
+          <video controls preload="none" playsinline poster="videos/posters/restaurante-favorito.jpg" src="videos/restaurante-favorito.mp4" aria-label="Ejemplo de video: le hice la web a mi restaurante favorito"></video>
+          <figcaption><strong data-texto="videos.4.nombre">MI RESTAURANTE FAVORITO</strong><span data-texto="videos.4.tipo">historia</span></figcaption>
+        </figure>
+
+        <figure class="video-card">
+          <video controls preload="none" playsinline poster="videos/posters/tres-cosas-que-sobran.jpg" src="videos/tres-cosas-que-sobran.mp4" aria-label="Ejemplo de video: 3 cosas que tu web no necesita"></video>
+          <figcaption><strong data-texto="videos.5.nombre">TRES COSAS QUE SOBRAN</strong><span data-texto="videos.5.tipo">consejos</span></figcaption>
+        </figure>
+
+        <figure class="video-card">
+          <video controls preload="none" playsinline poster="videos/posters/instagram-no-es-tu-web.jpg" src="videos/instagram-no-es-tu-web.mp4" aria-label="Ejemplo de video: Instagram no es tu página web"></video>
+          <figcaption><strong data-texto="videos.6.nombre">INSTAGRAM NO ES TU WEB</strong><span data-texto="videos.6.tipo">explicativo</span></figcaption>
+        </figure>
+
+        <figure class="video-card">
+          <video controls preload="none" playsinline poster="videos/posters/5-errores-que-espantan.jpg" src="videos/5-errores-que-espantan.mp4" aria-label="Ejemplo de video: 5 errores que espantan clientes"></video>
+          <figcaption><strong data-texto="videos.7.nombre">5 ERRORES QUE ESPANTAN</strong><span data-texto="videos.7.tipo">consejos</span></figcaption>
+        </figure>
+
+        <figure class="video-card">
+          <video controls preload="none" playsinline poster="videos/posters/cuanto-cuesta-una-web.jpg" src="videos/cuanto-cuesta-una-web.mp4" aria-label="Ejemplo de video: cuánto cuesta una página web"></video>
+          <figcaption><strong data-texto="videos.8.nombre">CUÁNTO CUESTA UNA WEB</strong><span data-texto="videos.8.tipo">precios</span></figcaption>
+        </figure>
+      </div>
+      <p class="videos__cta">
+        <span data-texto="videos.cta">¿Quieres uno para tu negocio?</span>
+        <a href="https://wa.me/573203805194" data-texto="videos.ctaLink" data-texto-attr="href|contacto.whatsappLink">HABLEMOS ✦</a>
+      </p>
+    </section>
+
     <section class="section container servicios" id="servicios">
       <div class="section__head">
         <p class="eyebrow" data-texto="servicios.etiqueta">// tarifas de referencia</p>
@@ -937,6 +1082,7 @@
         <p class="section__sub" data-texto="servicios.texto">No todos los negocios necesitan lo mismo. Algunos necesitan una página para mostrar lo que hacen, otros un catálogo para vender y otros algo más personalizado. Yo puedo ayudarte a construirlo. Precios de referencia en pesos colombianos.</p>
       </div>
 
+      <div class="servicios__layout">
       <div class="window tarifas">
         <div class="window__bar">
           <span data-texto="tarifas.archivo">tarifas.txt — catálogo abierto</span>
@@ -956,22 +1102,7 @@
         </div>
       </div>
 
-      <div class="paquetes">
-        <div class="paquetes__head">
-          <p class="eyebrow" data-texto="paquetes.etiqueta">// paquetes listos para arrancar</p>
-          <h3 data-texto="paquetes.titulo">PAQUETES</h3>
-        </div>
-        <div class="paquetes__grid" id="paquetesGrid"></div>
-        <div class="paquetes__guias">
-          <h4 data-texto="paquetes.guiaTitulo">¿CUÁL ME CONVIENE?</h4>
-          <ul>
-            <li data-texto="paquetes.guia1"><strong>STARTER:</strong> si apenas empiezas y solo necesitas que te encuentren en internet.</li>
-            <li data-texto="paquetes.guia2"><strong>BUSINESS:</strong> si ya atiendes clientes y quieres que te escriban con todo claro.</li>
-            <li data-texto="paquetes.guia3"><strong>PROFESSIONAL:</strong> si necesitas catálogo, formularios o varias secciones.</li>
-          </ul>
-        </div>
-      </div>
-
+        <aside class="servicios__side">
       <div class="solicitud window" id="solicitud">
         <div class="window__bar">
           <span data-texto="solicitar.archivo">presupuesto.txt — selección actual</span>
@@ -1000,6 +1131,25 @@
         <summary data-texto="condiciones.titulo">CONDICIONES CLARAS</summary>
         <div class="condiciones__body"><ul id="condicionesLista"></ul></div>
       </details>
+        </aside>
+      </div>
+
+      <div class="paquetes">
+        <div class="paquetes__head">
+          <p class="eyebrow" data-texto="paquetes.etiqueta">// paquetes listos para arrancar</p>
+          <h3 data-texto="paquetes.titulo">PAQUETES</h3>
+        </div>
+        <div class="paquetes__grid" id="paquetesGrid"></div>
+        <div class="paquetes__guias">
+          <h4 data-texto="paquetes.guiaTitulo">¿CUÁL ME CONVIENE?</h4>
+          <ul>
+            <li data-texto="paquetes.guia1"><strong>STARTER:</strong> si apenas empiezas y solo necesitas que te encuentren en internet.</li>
+            <li data-texto="paquetes.guia2"><strong>BUSINESS:</strong> si ya atiendes clientes y quieres que te escriban con todo claro.</li>
+            <li data-texto="paquetes.guia3"><strong>PROFESSIONAL:</strong> si necesitas catálogo, formularios o varias secciones.</li>
+          </ul>
+        </div>
+      </div>
+
     </section>
 
     <section class="section container" id="como-trabajamos">
@@ -1028,31 +1178,6 @@
       </div>
     </section>
 
-    <section class="section container" id="videos">
-      <div class="section__head">
-        <p class="eyebrow" data-texto="videos.etiqueta">// también en video</p>
-        <h2 data-texto="videos.titulo">TAMBIÉN HAGO VIDEOS</h2>
-        <p class="section__sub" data-texto="videos.texto">Videos cortos para redes (TikTok, Reels) con el mismo enfoque de las páginas: contar el problema, mostrar la solución y cerrar con una idea clara. Estos son algunos ejemplos, hechos por mí:</p>
-      </div>
-      <div class="videos__grid">
-        <figure class="video-card">
-          <video controls preload="none" playsinline poster="videos/posters/menu-qr.jpg" src="videos/menu-qr.mp4" aria-label="Ejemplo de video: menú QR para restaurantes"></video>
-          <figcaption><strong data-texto="videos.1.nombre">MENÚ QR</strong><span data-texto="videos.1.tipo">publicidad</span></figcaption>
-        </figure>
-        <figure class="video-card">
-          <video controls preload="none" playsinline poster="videos/posters/detras-thc-dev.jpg" src="videos/detras-thc-dev.mp4" aria-label="Ejemplo de video: detrás de thc_dev"></video>
-          <figcaption><strong data-texto="videos.2.nombre">DETRÁS DE THC_DEV</strong><span data-texto="videos.2.tipo">proceso</span></figcaption>
-        </figure>
-        <figure class="video-card">
-          <video controls preload="none" playsinline poster="videos/posters/antes-despues.jpg" src="videos/antes-despues.mp4" aria-label="Ejemplo de video: antes y después de una página"></video>
-          <figcaption><strong data-texto="videos.3.nombre">ANTES Y DESPUÉS</strong><span data-texto="videos.3.tipo">demo</span></figcaption>
-        </figure>
-      </div>
-      <p class="videos__cta">
-        <span data-texto="videos.cta">¿Quieres uno para tu negocio?</span>
-        <a href="https://wa.me/573203805194" data-texto="videos.ctaLink" data-texto-attr="href|contacto.whatsappLink">HABLEMOS ✦</a>
-      </p>
-    </section>
 
     <section class="section container about" id="sobre-mi">
       <div class="window">
@@ -1159,6 +1284,7 @@
           </ul>
           <div class="hero__actions">
             <a class="btn btn--primary" href="mailto:thczt.dev@gmail.com?subject=Hola%20thc_dev" data-texto="contacto.btn" data-texto-attr="href|contacto.btnMailto">ESCRÍBEME ✉</a>
+            <a class="btn btn--ghost" href="https://wa.me/573203805194" data-texto="contacto.btnWhatsapp" data-texto-attr="href|contacto.whatsappLink" target="_blank" rel="noopener noreferrer">WHATSAPP ↗</a>
           </div>
         </div>
         <div class="contact__stamp" aria-hidden="true" data-texto="contacto.sello">PÁGINAS WEB A MEDIDA · BGA</div>
@@ -1200,7 +1326,7 @@
     </article>
   </div>
 
-  <script id="thc-textos" type="application/json">{"hero.badge": "DESARROLLADOR ✕ SK8ER ✕ 100% LOCAL", "hero.kicker": "Hola, soy thc_dev", "hero.titulo1": "CONSTRUYO", "hero.titulo2": "LO QUE TU", "hero.titulo3": "REALMENTE NECESITAS", "hero.lead": "Desarrollo páginas web y herramientas digitales para negocios desde Bucaramanga. Me gusta construir cosas que se vean bien, funcionen de verdad y resuelvan necesidades concretas.", "hero.btn1": "VER PROYECTOS ↓", "hero.btn2": "¿QUIÉN ES ESTE RANDOM? ✕", "hero.meta1": "proyectos y experimentos", "hero.meta2": "demostraciones comerciales", "hero.meta3": "proyecto educativo", "hero.meta5": "herramienta en desarrollo", "hero.alt": "Fotico De Mi", "hero.fotoEtiqueta": "YO ESE", "hero.fotoPie": "thc_dev", "hero.fotoLugar": "bucaramanga · colombia", "hero.tag1": "SK8ER", "hero.tag2": "CODE", "hero.tag3": "DEV", "hero.sticker1": "OHZI / CODE", "hero.sticker2": "NO LOGO · THC", "hero.sticker3": "BGA · 2026", "hero.visitante1": "visitante #", "hero.visitante2": "✕ bienvenido a mi esquina de internet", "proyectos.etiqueta": "// archivo de proyectos", "proyectos.titulo": "ELIGE UN MUNDO", "proyectos.texto": "Seis demos abiertas. Cada tarjeta dice qué es, para quién sirve y qué problema resuelve. Sin tecnicismos innecesarios, que pereza.", "proyectos.filtro1": "TODO", "proyectos.filtro2": "NEGOCIOS", "proyectos.filtro3": "COMUNIDAD", "proyectos.filtro5": "HERRAMIENTAS", "servicios.etiqueta": "// tarifas de referencia", "servicios.titulo": "QUÉ PUEDO CONSTRUIR PARA TI", "servicios.texto": "No todos los negocios necesitan lo mismo. Algunos necesitan una página para mostrar lo que hacen, otros un catálogo para vender y otros algo más personalizado. Yo puedo ayudarte a construirlo. Precios de referencia en pesos colombianos.", "tarifas.archivo": "tarifas.txt — catálogo abierto", "tarifas.tab1": "PÁGINAS WEB", "tarifas.tab2": "CATÁLOGOS Y COMERCIO", "tarifas.tab3": "SISTEMAS", "tarifas.tab4": "ADICIONALES", "tarifas.vacio": "Catálogo no disponible por ahora.", "tarifas.nota": "¿No ves lo que buscas?", "tarifas.notaCta": "CONSULTAR OTRA IDEA ↗", "tarifas.web": "Landing page básica::$70.000 COP::Página sencilla para presentar un negocio, proyecto o servicio, con información de contacto.||Landing page personalizada::$100.000 COP::Página con diseño personalizado, estructura visual propia y animaciones sutiles.||Página web de 3 secciones::$130.000 COP::Sitio con inicio, servicios y contacto.||Página web de 5 secciones::$180.000 COP::Sitio más completo con información, servicios, galería y contacto.||Página web empresarial::Desde $250.000 COP::Sitio personalizado para negocios que necesitan una presencia digital más completa.||Portafolio personal::$100.000 COP::Sitio para mostrar proyectos, habilidades, experiencia y formas de contacto.||Página para emprendimiento::$140.000 COP::Sitio para presentar una marca, sus productos o servicios y sus canales de contacto.", "tarifas.catalogos": "Menú digital con QR::$55.000 COP::Menú online para restaurantes, cafeterías y negocios de comida.||Catálogo básico::$85.000 COP::Catálogo digital para mostrar productos con imágenes, nombres y precios.||Catálogo por categorías::$110.000 COP::Productos organizados en categorías para facilitar la navegación.||Catálogo con filtros::$150.000 COP::Catálogo con opciones para filtrar y encontrar productos fácilmente.||Tienda virtual básica::$200.000 COP::Tienda online con productos y una estructura básica para recibir pedidos.||Carrito de compras::Adicional desde $50.000 COP::Funcionalidad para agregar y gestionar productos antes de realizar un pedido.||Pedidos por WhatsApp::Adicional desde $25.000 COP::Permite preparar pedidos y enviarlos directamente a WhatsApp.", "tarifas.sistemas": "Formulario personalizado::Desde $25.000 COP::Formularios para recopilar información, solicitudes o mensajes.||Sistema de reservas básico::Desde $100.000 COP::Permite que los clientes soliciten citas o reservas.||Sistema de reservas avanzado::Desde $180.000 COP::Sistema con funcionalidades adicionales para gestionar reservas.||Panel administrativo::Desde $150.000 COP::Interfaz para administrar información y contenido de un sitio.||Sistema de inventario::Desde $180.000 COP::Herramienta para registrar y gestionar productos y existencias.||Registro de clientes::Desde $130.000 COP::Sistema para almacenar y consultar información de clientes.||Automatizaciones sencillas::Desde $60.000 COP::Automatización de tareas repetitivas y procesos básicos.||Integración de API::Desde $70.000 COP::Conexión con servicios externos para ampliar las funcionalidades de un proyecto.", "tarifas.adicionales": "Rediseño de página web::Desde $60.000 COP::Actualizar la estructura visual de un sitio que ya existe.||Modificación de secciones::Desde $15.000 COP::Cambios puntuales en el contenido o el diseño.||Animaciones personalizadas::Desde $25.000 COP::Movimiento sutil para detalles específicos del sitio.||Integración de mapas::Desde $15.000 COP::Ubicación del negocio dentro de la página.||Integración de WhatsApp::Desde $10.000 COP::Botón de contacto que abre el chat con el mensaje listo.||Adaptación responsive::Desde $35.000 COP::Ajustes para que el sitio se vea bien en celular y tablet.||Carga de productos::$1.000 COP por producto::Por cada producto cargado en el catálogo.||Mantenimiento mensual::Desde $35.000 COP::Revisiones y ajustes periódicos del sitio.||Video publicitario para redes::Cotizar::Video vertical corto para TikTok o Reels: guion, texto en pantalla y edición.", "paquetes.etiqueta": "// paquetes listos para arrancar", "paquetes.titulo": "PAQUETES", "paquetes.badge": "RECOMENDADO", "paquetes.cta": "ELEGIR PAQUETE ↗", "paquetes.1": "STARTER::$90.000 COP::Una página de presentación.||Información del negocio.||Diseño adaptable a celulares.||Botón de contacto por WhatsApp.||Una ronda de ajustes.", "paquetes.2": "BUSINESS::$160.000 COP::Hasta 4 secciones.||Diseño personalizado.||Galería de imágenes.||Sección de servicios o tarifas.||Integración de WhatsApp.||Dos rondas de ajustes.", "paquetes.3": "PROFESSIONAL::$250.000 COP::Hasta 6 secciones.||Diseño personalizado.||Galería y catálogo básico.||Animaciones.||Formularios.||Integraciones sencillas.||Dos rondas de ajustes.", "paquetes.guiaTitulo": "¿CUÁL ME CONVIENE?", "paquetes.guia1": "**STARTER:** si apenas empiezas y solo necesitas que te encuentren en internet.", "paquetes.guia2": "**BUSINESS:** si ya atiendes clientes y quieres que te escriban con todo claro.", "paquetes.guia3": "**PROFESSIONAL:** si necesitas catálogo, formularios o varias secciones.", "solicitar.archivo": "presupuesto.txt — selección actual", "solicitar.titulo": "TU SELECCIÓN", "solicitar.vacio": "Toca AGREGAR en un servicio o elige un paquete para armar tu consulta.", "solicitar.agregar": "AGREGAR +", "solicitar.agregado": "AGREGADO ✓", "solicitar.agregadoPack": "EN TU SELECCIÓN ✓", "solicitar.consultar": "CONSULTAR ↗", "solicitar.quitar": "Quitar de la selección", "solicitar.enviar": "CONSULTAR SELECCIÓN ↗", "solicitar.otroCta": "CONSULTAR OTRA IDEA ↗", "solicitar.nota": "Sin compromiso: es solo un mensaje para conversar.", "solicitar.msjServicio": "Hola thc_dev ✦ Quiero consultar por {servicio} ({precio}). ¿Me cuentas qué incluye y los tiempos?", "solicitar.msjLista": "Hola thc_dev ✦ Quiero consultar por:", "solicitar.msjPie": "¿Me cuentas qué incluye cada uno y los tiempos?", "solicitar.msjLibre": "Hola thc_dev ✦ Quiero conversar de un proyecto web. ¿Cómo trabajas?", "solicitar.total": "TOTAL ESTIMADO", "solicitar.totalNota": "Es una guía con los precios de referencia. El valor final lo confirmamos al conversar.", "solicitar.totalMsj": "Total estimado: {total}", "solicitar.desde": "Desde", "condiciones.titulo": "CONDICIONES CLARAS", "condiciones.1": "Los precios son valores de referencia y pueden variar según la complejidad del proyecto.", "condiciones.2": "Se solicita un anticipo del 50% para comenzar.", "condiciones.3": "El 50% restante se paga antes de la entrega final.", "condiciones.4": "Dominio y hosting no están incluidos, salvo que se indique lo contrario.", "condiciones.5": "Las funcionalidades o modificaciones adicionales se cotizan por separado.", "condiciones.6": "Los tiempos de entrega se acuerdan según el alcance del proyecto.", "proceso.etiqueta": "// así trabajamos", "proceso.titulo": "SIN COMPLICACIONES", "proceso.texto": "No necesitas saber de programación ni manejar términos técnicos. Con que me cuentes qué haces y qué quieres lograr, empezamos.", "proceso.1.titulo": "CUÉNTAME TU NEGOCIO", "proceso.1.texto": "Qué vendes, quiénes te compran y qué quieres que logre la página.", "proceso.2.titulo": "ACORDAMOS LO CLARO", "proceso.2.texto": "Qué va a incluir, cuánto cuesta y cuándo está listo. Todo dicho antes de empezar.", "proceso.3.titulo": "LO CONSTRUYO Y TE LO MUESTRO", "proceso.3.texto": "Te muestro avances y escucho tus cambios. No necesitas entender código para opinar.", "proceso.4.titulo": "LA DEJAMOS ANDANDO", "proceso.4.texto": "Publicamos la página y te explico, con palabras normales, cómo usarla y cambiar sus textos.", "videos.etiqueta": "// también en video", "videos.titulo": "TAMBIÉN HAGO VIDEOS", "videos.texto": "Videos cortos para redes (TikTok, Reels) con el mismo enfoque de las páginas: contar el problema, mostrar la solución y cerrar con una idea clara. Estos son algunos ejemplos, hechos por mí:", "videos.1.nombre": "MENÚ QR", "videos.1.tipo": "publicidad", "videos.2.nombre": "DETRÁS DE THC_DEV", "videos.2.tipo": "proceso", "videos.3.nombre": "ANTES Y DESPUÉS", "videos.3.tipo": "demo", "videos.cta": "¿Quieres uno para tu negocio?", "videos.ctaLink": "HABLEMOS ✦", "faq.etiqueta": "// preguntas frecuentes", "faq.titulo": "LO QUE MÁS SE PREGUNTA", "faq.1.pregunta": "¿Cuánto cuesta una página?", "faq.1.respuesta": "En la sección de servicios dejé precios de referencia en pesos colombianos. El valor final depende de lo que necesites y lo acordamos antes de empezar.", "faq.2.pregunta": "¿Cuánto tarda?", "faq.2.respuesta": "Los tiempos se acuerdan según el alcance del proyecto. Al conversar te digo de forma clara qué se puede hacer en cada plazo.", "faq.3.pregunta": "¿Necesito saber de programación?", "faq.3.respuesta": "No. Con que me cuentes qué haces, quiénes son tus clientes y qué quieres que logre la página, basta. El resto lo hago yo.", "faq.4.pregunta": "¿La página funciona en celular?", "faq.4.respuesta": "Sí. Todas las páginas que construyo se adaptan para verse bien en celular, tablet y computador.", "faq.5.pregunta": "¿Puedo cambiar los textos después?", "faq.5.respuesta": "Sí. Puedo dejar la página preparada para que cambies textos y fotos sin tener que tocar código.", "faq.6.pregunta": "¿Cómo se paga?", "faq.6.respuesta": "Se solicita un anticipo del 50% para comenzar y el 50% restante se paga antes de la entrega final.", "faq.7.pregunta": "¿También haces videos?", "faq.7.respuesta": "Sí. Hago videos cortos para redes (TikTok, Reels): publicidad para tu negocio, proceso o antes/después. Los puedes ver en la sección de videos.", "faq.cta": "¿Sigues con dudas?", "faq.cta2": "y lo hablamos sin compromiso.", "sobre.archivo": "archivo: sobre_mi.txt", "sobre.titulo": "DEV POR ELECCIÓN,|CONSTANTE POR NATURALEZA", "sobre.texto1": "Soy thc_dev, desarrollador web de Bucaramanga. Me dedico a crear páginas web y herramientas digitales para negocios que quieren verse bien y funcionar de verdad.", "sobre.texto2": "Aunque todo esto se vea un poco raro, mi objetivo es que una persona entre a una página y entienda en tres segundos qué ofreces, cómo pedirlo y dónde encontrarte. Si tu abuela no lo entiende, vuelvo a intentarlo.", "sobre.punto1": "**01 /** Código limpio, y bien explicado.", "sobre.punto2": "**02 /** Estética cuidada, sin perder de vista lo que el negocio necesita.", "sobre.punto3": "**03 /** Escucho al negocio antes de abrir el editor.", "sobre.punto4": "**04 /** Si algo se ve raro, probablemente lo hice a propósito jeje.", "manifiesto.archivo": "manifiesto.txt", "manifiesto.nota": "// nota al margen", "manifiesto.titulo": "QUE SE VEA BIEN,|Y QUE SIRVA.", "manifiesto.texto": "Que algo que hice sirva de verdad. Que se vea bonito, sí — pero sobre todo que funcione para alguien real.", "terminal.archivo": "thc_dev — terminal interactiva", "terminal.etiqueta": "Escribe un comando", "terminal.placeholder": "escribe help y dale Enter", "terminal.arranque1": "thc_dev terminal v3.0 // Esperando futuras actualizaciones", "terminal.arranque2": "Sistema listo. Escribe 'help' para ver los comandos.", "terminal.help": "comandos: help · proyectos · servicios · precios · quien-soy · sobre-mi · contacto · chiste · sk8 · contabilidad · fecha · clear", "terminal.quien1": "thc_dev. Bucaramanga. Páginas web y herramientas digitales, estética Y2K underground y obsesión por el detalle.", "terminal.servicios1": "Puedo contratarme para: páginas de negocio, catálogos con pedido por WhatsApp y herramientas a medida.", "terminal.servicios2": "Cuéntame qué vendes y qué debe lograr la página. Escríbeme al correo o al WhatsApp de la sección contacto.", "terminal.servicios3": "Tarifas de referencia, paquetes y presupuesto en la sección #servicios.", "terminal.quien2": "Hago páginas claras para negocios reales. Si tu abuela no lo entiende, vuelvo a intentarlo.", "terminal.contacto1": "thczt.dev@gmail.com", "terminal.contacto2": "WhatsApp: +57 3203805194", "terminal.contacto3": "Discord: @thc_dev", "terminal.contacto4": "Instagram: Proximamente", "terminal.contacto5": "Si es para un negocio: cuéntame qué vendes y qué debe lograr la página.", "terminal.chiste": "¿Por qué el dev no duerme? Porque siempre hay algo que ajustar. 🛹", "terminal.sk81": "Tabla, griptape, azul pastel y terminal. Estilo de los 2000, código de ahora.", "terminal.sk82": "Regla del garage: si se ve raro, mejor así. Si no se entiende, se arregla.", "terminal.contab1": "THC Contabilidad: una app para llevar tus ingresos, gastos y proyectos. EN CONSTRUCCIÓN.", "terminal.contab2": "Hoy solo para Linux. Quiero hacerla nativa en Windows también.", "terminal.contab3": "Abre su código en GitHub desde la tarjeta 📊.", "terminal.desconocido": "No reconocí '{cmd}'. Prueba 'help'.", "ui.sonidoOff": "♫ sonido: OFF", "ui.sonidoOn": "♫ sonido: ON", "modal.ficha": "proyecto", "modal.enConstruccion": "EN CONSTRUCCIÓN", "modal.anio": "año", "modal.abrirDemo": "ABRIR DEMO ↗", "modal.verCodigo": "VER CÓDIGO ↗", "card.demoCta": "VER DETALLES", "card.wipCta": "VER CÓDIGO Y ESTADO", "card.ficticia": "DEMO FICTICIA", "modal.avisoDemoTitulo": "Aviso", "modal.avisoDemo": "Negocio ficticio y datos de ejemplo: demo demostrativa.", "modal.paraQuien": "Para quién", "modal.queResuelve": "Qué resuelve", "modal.comoLoHace": "Cómo lo hace", "modal.hechoCon": "Hecho con", "modal.plataformas": "Plataformas", "modal.roadmap": "Roadmap", "contacto.etiqueta": "// línea abierta", "contacto.titulo": "¿TIENES ALGO EN MENTE?", "contacto.texto": "Una tienda, un restaurante, un colegio o una idea rara a las 3 a.m. Cuéntame qué haces y qué quieres que logre tu página. Lo hablamos en claro.", "contacto.correo": "thczt.dev@gmail.com", "contacto.mailto": "mailto:thczt.dev@gmail.com", "contacto.btn": "ESCRÍBEME ✉", "contacto.btnMailto": "mailto:thczt.dev@gmail.com?subject=Hola%20thc_dev", "contacto.whatsapp": "+57 3203805194", "contacto.whatsappLink": "https://wa.me/573203805194", "contacto.discord": "@thc_dev", "contacto.instagram": "Proximamente", "contacto.sello": "PÁGINAS WEB A MEDIDA · BGA", "pie.inicio": "Diseñado y desarrollado por", "pie.nombre": "thc_dev", "pie.sitio": "thc_dev", "pie.ciudad": "Bucaramanga", "pie.estilo": "estilo Y2K underground / sk8", "contabilidad.bajada": "App de escritorio local para llevar ingresos, gastos, proyectos, contactos y reportes. Sin internet.", "contabilidad.aviso": "Hoy funciona **únicamente en Linux**. Quiero sacar también una **versión nativa en Windows**, pero todavía no está lista: por eso se muestra aquí como proyecto en camino, no como una demo terminada.", "contabilidad.texto1": "Una app de escritorio para llevar el dinero de un negocio pequeño en un solo lugar: **ingresos, gastos, proyectos pendientes, clientes y reportes**. Todo se guarda en tu computador, sin depender de internet ni de cuentas en la nube.", "contabilidad.texto2": "Los montos se manejan en **peso colombiano** y la interfaz es oscura, con acento azul pastel y espacio de sobra para leer sin cansarse.", "contabilidad.paso1": "**Hoy:** funciona en Linux con sus seis áreas y los datos guardados en el computador.", "contabilidad.paso2": "**En camino:** una versión nativa en Windows, sin depender de WSL ni de una máquina virtual.", "contabilidad.paso3": "**Antes de darla por terminada:** probar la instalación y el respaldo de datos en ambos sistemas.", "contab.pasoRepo": "**Código abierto:** el proyecto está en GitHub; desde aquí puedes ver el avance y dejar una estrella.", "contab.volver": "← volver al hub", "contab.titulo": "THC Contabilidad", "contab.repoBoton": "VER CÓDIGO EN GITHUB ↗", "contab.repoLink": "https://github.com/thczt-dev/thc-contabilidad", "contab.chip1": "En construcción", "contab.chip2": "Solo Linux", "contab.chip3": "Sin internet", "contab.chip4": "Peso colombiano", "contab.chip5": "2026", "contab.alerta": "⚠ En construcción · no es una demo web", "contab.h2Para": "Para qué sirve", "contab.h2Modulos": "Módulos", "contab.tablaPestana": "Pestaña", "contab.tablaFuncion": "Función", "contab.mod1n": "Resumen", "contab.mod1d": "Indicadores del mes, balance, últimos movimientos, vencimientos y gráfico.", "contab.mod2n": "Movimientos", "contab.mod2d": "Ingresos y gastos con búsqueda, filtros, edición y borrado.", "contab.mod3n": "Proyectos", "contab.mod3d": "Cliente, estado, prioridad, fechas, presupuesto y vencimientos.", "contab.mod4n": "Calendario", "contab.mod4d": "Vista mensual, puntos de color, detalle por día y resumen del mes.", "contab.mod5n": "Contactos", "contab.mod5d": "Clientes y proveedores con NIT, teléfono, correo y dirección.", "contab.mod6n": "Reportes", "contab.mod6d": "Balances, resumen mensual, categorías y exportación CSV.", "contab.h2Calendario": "El calendario", "contab.cal1a": "Rejilla de 42 días (lunes a domingo) con navegación ◀ / ▶ y botón", "contab.cal1b": ". Cada día puede mostrar hasta cuatro indicadores:", "contab.calIngresos": "Ingresos", "contab.calGastos": "Gastos", "contab.calEntregas": "Entregas", "contab.calInicios": "Inicios", "contab.tooltip": "Al pasar el cursor aparece un tooltip con montos y proyectos; al hacer clic, un panel lateral muestra ingresos, gastos, neto, movimientos y proyectos de ese día. Abajo hay un resumen del mes.", "contab.h2Estado": "Estado y próximos pasos", "contab.pie": "thc_dev ✦ documentación de un proyecto en construcción"}</script>
+  <script id="thc-textos" type="application/json">{"hero.badge": "DESARROLLADOR ✕ SK8ER ✕ 100% LOCAL", "hero.kicker": "Hola, soy thc_dev", "hero.titulo1": "CONSTRUYO", "hero.titulo2": "LO QUE TU", "hero.titulo3": "REALMENTE NECESITAS", "hero.lead": "Desarrollo páginas web y herramientas digitales para negocios desde Bucaramanga. Me gusta construir cosas que se vean bien, funcionen de verdad y resuelvan necesidades concretas.", "hero.btn1": "VER PROYECTOS ↓", "hero.btn2": "¿QUIÉN ES ESTE RANDOM? ✕", "hero.meta1": "proyectos y experimentos", "hero.meta2": "demostraciones comerciales", "hero.meta3": "proyecto educativo", "hero.meta5": "herramienta en desarrollo", "hero.alt": "Fotico De Mi", "hero.fotoEtiqueta": "YO ESE", "hero.fotoPie": "thc_dev", "hero.fotoLugar": "bucaramanga · colombia", "hero.tag1": "SK8ER", "hero.tag2": "CODE", "hero.tag3": "DEV", "hero.sticker1": "OHZI / CODE", "hero.sticker2": "NO LOGO · THC", "hero.sticker3": "BGA · 2026", "hero.visitante1": "visitante #", "hero.visitante2": "✕ bienvenido a mi esquina de internet", "marquee.texto": "PÁGINAS WEB ✦ MENÚS QR ✦ CATÁLOGOS ✦ RESERVAS ✦ VIDEOS PARA REDES ✦ DISEÑO Y CÓDIGO ✦ BUCARAMANGA", "proyectos.etiqueta": "// archivo de proyectos", "proyectos.titulo": "ELIGE UN MUNDO", "proyectos.texto": "Seis demos abiertas. Cada tarjeta dice qué es, para quién sirve y qué problema resuelve. Sin tecnicismos innecesarios, que pereza.", "proyectos.filtro1": "TODO", "proyectos.filtro2": "NEGOCIOS", "proyectos.filtro3": "COMUNIDAD", "proyectos.filtro5": "HERRAMIENTAS", "servicios.etiqueta": "// tarifas de referencia", "servicios.titulo": "QUÉ PUEDO CONSTRUIR PARA TI", "servicios.texto": "No todos los negocios necesitan lo mismo. Algunos necesitan una página para mostrar lo que hacen, otros un catálogo para vender y otros algo más personalizado. Yo puedo ayudarte a construirlo. Precios de referencia en pesos colombianos.", "tarifas.archivo": "tarifas.txt — catálogo abierto", "tarifas.tab1": "PÁGINAS WEB", "tarifas.tab2": "CATÁLOGOS Y COMERCIO", "tarifas.tab3": "SISTEMAS", "tarifas.tab4": "ADICIONALES", "tarifas.vacio": "Catálogo no disponible por ahora.", "tarifas.nota": "¿No ves lo que buscas?", "tarifas.notaCta": "CONSULTAR OTRA IDEA ↗", "tarifas.web": "Landing page básica::$70.000 COP::Página sencilla para presentar un negocio, proyecto o servicio, con información de contacto.||Landing page personalizada::$100.000 COP::Página con diseño personalizado, estructura visual propia y animaciones sutiles.||Página web de 3 secciones::$130.000 COP::Sitio con inicio, servicios y contacto.||Página web de 5 secciones::$180.000 COP::Sitio más completo con información, servicios, galería y contacto.||Página web empresarial::Desde $250.000 COP::Sitio personalizado para negocios que necesitan una presencia digital más completa.||Portafolio personal::$100.000 COP::Sitio para mostrar proyectos, habilidades, experiencia y formas de contacto.||Página para emprendimiento::$140.000 COP::Sitio para presentar una marca, sus productos o servicios y sus canales de contacto.", "tarifas.catalogos": "Menú digital con QR::$55.000 COP::Menú online para restaurantes, cafeterías y negocios de comida.||Catálogo básico::$85.000 COP::Catálogo digital para mostrar productos con imágenes, nombres y precios.||Catálogo por categorías::$110.000 COP::Productos organizados en categorías para facilitar la navegación.||Catálogo con filtros::$150.000 COP::Catálogo con opciones para filtrar y encontrar productos fácilmente.||Tienda virtual básica::$200.000 COP::Tienda online con productos y una estructura básica para recibir pedidos.||Carrito de compras::Adicional desde $50.000 COP::Funcionalidad para agregar y gestionar productos antes de realizar un pedido.||Pedidos por WhatsApp::Adicional desde $25.000 COP::Permite preparar pedidos y enviarlos directamente a WhatsApp.", "tarifas.sistemas": "Formulario personalizado::Desde $25.000 COP::Formularios para recopilar información, solicitudes o mensajes.||Sistema de reservas básico::Desde $100.000 COP::Permite que los clientes soliciten citas o reservas.||Sistema de reservas avanzado::Desde $180.000 COP::Sistema con funcionalidades adicionales para gestionar reservas.||Panel administrativo::Desde $150.000 COP::Interfaz para administrar información y contenido de un sitio.||Sistema de inventario::Desde $180.000 COP::Herramienta para registrar y gestionar productos y existencias.||Registro de clientes::Desde $130.000 COP::Sistema para almacenar y consultar información de clientes.||Automatizaciones sencillas::Desde $60.000 COP::Automatización de tareas repetitivas y procesos básicos.||Integración de API::Desde $70.000 COP::Conexión con servicios externos para ampliar las funcionalidades de un proyecto.", "tarifas.adicionales": "Rediseño de página web::Desde $60.000 COP::Actualizar la estructura visual de un sitio que ya existe.||Modificación de secciones::Desde $15.000 COP::Cambios puntuales en el contenido o el diseño.||Animaciones personalizadas::Desde $25.000 COP::Movimiento sutil para detalles específicos del sitio.||Integración de mapas::Desde $15.000 COP::Ubicación del negocio dentro de la página.||Integración de WhatsApp::Desde $10.000 COP::Botón de contacto que abre el chat con el mensaje listo.||Adaptación responsive::Desde $35.000 COP::Ajustes para que el sitio se vea bien en celular y tablet.||Carga de productos::$1.000 COP por producto::Por cada producto cargado en el catálogo.||Mantenimiento mensual::Desde $35.000 COP::Revisiones y ajustes periódicos del sitio.||Video publicitario para redes::Cotizar::Video vertical corto para TikTok o Reels: guion, texto en pantalla y edición.", "paquetes.etiqueta": "// paquetes listos para arrancar", "paquetes.titulo": "PAQUETES", "paquetes.badge": "RECOMENDADO", "paquetes.cta": "ELEGIR PAQUETE ↗", "paquetes.1": "STARTER::$90.000 COP::Una página de presentación.||Información del negocio.||Diseño adaptable a celulares.||Botón de contacto por WhatsApp.||Una ronda de ajustes.", "paquetes.2": "BUSINESS::$160.000 COP::Hasta 4 secciones.||Diseño personalizado.||Galería de imágenes.||Sección de servicios o tarifas.||Integración de WhatsApp.||Dos rondas de ajustes.", "paquetes.3": "PROFESSIONAL::$250.000 COP::Hasta 6 secciones.||Diseño personalizado.||Galería y catálogo básico.||Animaciones.||Formularios.||Integraciones sencillas.||Dos rondas de ajustes.", "paquetes.guiaTitulo": "¿CUÁL ME CONVIENE?", "paquetes.guia1": "**STARTER:** si apenas empiezas y solo necesitas que te encuentren en internet.", "paquetes.guia2": "**BUSINESS:** si ya atiendes clientes y quieres que te escriban con todo claro.", "paquetes.guia3": "**PROFESSIONAL:** si necesitas catálogo, formularios o varias secciones.", "solicitar.archivo": "presupuesto.txt — selección actual", "solicitar.titulo": "TU SELECCIÓN", "solicitar.vacio": "Toca AGREGAR en un servicio o elige un paquete para armar tu consulta.", "solicitar.agregar": "AGREGAR +", "solicitar.agregado": "AGREGADO ✓", "solicitar.agregadoPack": "EN TU SELECCIÓN ✓", "solicitar.consultar": "CONSULTAR ↗", "solicitar.quitar": "Quitar de la selección", "solicitar.enviar": "CONSULTAR SELECCIÓN ↗", "solicitar.otroCta": "CONSULTAR OTRA IDEA ↗", "solicitar.nota": "Sin compromiso: es solo un mensaje para conversar.", "solicitar.msjServicio": "Hola thc_dev ✦ Quiero consultar por {servicio} ({precio}). ¿Me cuentas qué incluye y los tiempos?", "solicitar.msjLista": "Hola thc_dev ✦ Quiero consultar por:", "solicitar.msjPie": "¿Me cuentas qué incluye cada uno y los tiempos?", "solicitar.msjLibre": "Hola thc_dev ✦ Quiero conversar de un proyecto web. ¿Cómo trabajas?", "solicitar.total": "TOTAL ESTIMADO", "solicitar.totalNota": "Es una guía con los precios de referencia. El valor final lo confirmamos al conversar.", "solicitar.totalMsj": "Total estimado: {total}", "solicitar.desde": "Desde", "condiciones.titulo": "CONDICIONES CLARAS", "condiciones.1": "Los precios son valores de referencia y pueden variar según la complejidad del proyecto.", "condiciones.2": "Se solicita un anticipo del 50% para comenzar.", "condiciones.3": "El 50% restante se paga antes de la entrega final.", "condiciones.4": "Dominio y hosting no están incluidos, salvo que se indique lo contrario.", "condiciones.5": "Las funcionalidades o modificaciones adicionales se cotizan por separado.", "condiciones.6": "Los tiempos de entrega se acuerdan según el alcance del proyecto.", "proceso.etiqueta": "// así trabajamos", "proceso.titulo": "SIN COMPLICACIONES", "proceso.texto": "No necesitas saber de programación ni manejar términos técnicos. Con que me cuentes qué haces y qué quieres lograr, empezamos.", "proceso.1.titulo": "CUÉNTAME TU NEGOCIO", "proceso.1.texto": "Qué vendes, quiénes te compran y qué quieres que logre la página.", "proceso.2.titulo": "ACORDAMOS LO CLARO", "proceso.2.texto": "Qué va a incluir, cuánto cuesta y cuándo está listo. Todo dicho antes de empezar.", "proceso.3.titulo": "LO CONSTRUYO Y TE LO MUESTRO", "proceso.3.texto": "Te muestro avances y escucho tus cambios. No necesitas entender código para opinar.", "proceso.4.titulo": "LA DEJAMOS ANDANDO", "proceso.4.texto": "Publicamos la página y te explico, con palabras normales, cómo usarla y cambiar sus textos.", "videos.etiqueta": "// también en video", "videos.titulo": "TAMBIÉN HAGO VIDEOS", "videos.texto": "Videos cortos para redes (TikTok, Reels) con el mismo enfoque de las páginas: contar el problema, mostrar la solución y cerrar con una idea clara. Estos son algunos ejemplos, hechos por mí:", "videos.1.nombre": "MENÚ QR", "videos.1.tipo": "publicidad", "videos.2.nombre": "DETRÁS DE THC_DEV", "videos.2.tipo": "proceso", "videos.3.nombre": "ANTES Y DESPUÉS", "videos.3.tipo": "demo", "videos.4.nombre": "MI RESTAURANTE FAVORITO", "videos.4.tipo": "historia", "videos.5.nombre": "TRES COSAS QUE SOBRAN", "videos.5.tipo": "consejos", "videos.6.nombre": "INSTAGRAM NO ES TU WEB", "videos.6.tipo": "explicativo", "videos.7.nombre": "5 ERRORES QUE ESPANTAN", "videos.7.tipo": "consejos", "videos.8.nombre": "CUÁNTO CUESTA UNA WEB", "videos.8.tipo": "precios", "videos.cta": "¿Quieres uno para tu negocio?", "videos.ctaLink": "HABLEMOS ✦", "faq.etiqueta": "// preguntas frecuentes", "faq.titulo": "LO QUE MÁS SE PREGUNTA", "faq.1.pregunta": "¿Cuánto cuesta una página?", "faq.1.respuesta": "En la sección de servicios dejé precios de referencia en pesos colombianos. El valor final depende de lo que necesites y lo acordamos antes de empezar.", "faq.2.pregunta": "¿Cuánto tarda?", "faq.2.respuesta": "Los tiempos se acuerdan según el alcance del proyecto. Al conversar te digo de forma clara qué se puede hacer en cada plazo.", "faq.3.pregunta": "¿Necesito saber de programación?", "faq.3.respuesta": "No. Con que me cuentes qué haces, quiénes son tus clientes y qué quieres que logre la página, basta. El resto lo hago yo.", "faq.4.pregunta": "¿La página funciona en celular?", "faq.4.respuesta": "Sí. Todas las páginas que construyo se adaptan para verse bien en celular, tablet y computador.", "faq.5.pregunta": "¿Puedo cambiar los textos después?", "faq.5.respuesta": "Sí. Puedo dejar la página preparada para que cambies textos y fotos sin tener que tocar código.", "faq.6.pregunta": "¿Cómo se paga?", "faq.6.respuesta": "Se solicita un anticipo del 50% para comenzar y el 50% restante se paga antes de la entrega final.", "faq.7.pregunta": "¿También haces videos?", "faq.7.respuesta": "Sí. Hago videos cortos para redes (TikTok, Reels): publicidad para tu negocio, proceso o antes/después. Los puedes ver en la sección de videos.", "faq.cta": "¿Sigues con dudas?", "faq.cta2": "y lo hablamos sin compromiso.", "sobre.archivo": "archivo: sobre_mi.txt", "sobre.titulo": "DEV POR ELECCIÓN,|CONSTANTE POR NATURALEZA", "sobre.texto1": "Soy thc_dev, desarrollador web de Bucaramanga. Me dedico a crear páginas web y herramientas digitales para negocios que quieren verse bien y funcionar de verdad.", "sobre.texto2": "Aunque todo esto se vea un poco raro, mi objetivo es que una persona entre a una página y entienda en tres segundos qué ofreces, cómo pedirlo y dónde encontrarte. Si tu abuela no lo entiende, vuelvo a intentarlo.", "sobre.punto1": "**01 /** Código limpio, y bien explicado.", "sobre.punto2": "**02 /** Estética cuidada, sin perder de vista lo que el negocio necesita.", "sobre.punto3": "**03 /** Escucho al negocio antes de abrir el editor.", "sobre.punto4": "**04 /** Si algo se ve raro, probablemente lo hice a propósito jeje.", "manifiesto.archivo": "manifiesto.txt", "manifiesto.nota": "// nota al margen", "manifiesto.titulo": "QUE SE VEA BIEN,|Y QUE SIRVA.", "manifiesto.texto": "Que algo que hice sirva de verdad. Que se vea bonito, sí — pero sobre todo que funcione para alguien real.", "terminal.archivo": "thc_dev — terminal interactiva", "terminal.etiqueta": "Escribe un comando", "terminal.placeholder": "escribe help y dale Enter", "terminal.arranque1": "thc_dev terminal v3.0 // Esperando futuras actualizaciones", "terminal.arranque2": "Sistema listo. Escribe 'help' para ver los comandos.", "terminal.help": "comandos: help · proyectos · servicios · precios · quien-soy · sobre-mi · contacto · chiste · sk8 · contabilidad · fecha · clear", "terminal.quien1": "thc_dev. Bucaramanga. Páginas web y herramientas digitales, estética Y2K underground y obsesión por el detalle.", "terminal.servicios1": "Puedo contratarme para: páginas de negocio, catálogos con pedido por WhatsApp y herramientas a medida.", "terminal.servicios2": "Cuéntame qué vendes y qué debe lograr la página. Escríbeme al correo o al WhatsApp de la sección contacto.", "terminal.servicios3": "Tarifas de referencia, paquetes y presupuesto en la sección #servicios.", "terminal.quien2": "Hago páginas claras para negocios reales. Si tu abuela no lo entiende, vuelvo a intentarlo.", "terminal.contacto1": "thczt.dev@gmail.com", "terminal.contacto2": "WhatsApp: +57 3203805194", "terminal.contacto3": "Discord: @thc_dev", "terminal.contacto4": "Instagram: Proximamente", "terminal.contacto5": "Si es para un negocio: cuéntame qué vendes y qué debe lograr la página.", "terminal.chiste": "¿Por qué el dev no duerme? Porque siempre hay algo que ajustar. 🛹", "terminal.sk81": "Tabla, griptape, azul pastel y terminal. Estilo de los 2000, código de ahora.", "terminal.sk82": "Regla del garage: si se ve raro, mejor así. Si no se entiende, se arregla.", "terminal.contab1": "THC Contabilidad: una app para llevar tus ingresos, gastos y proyectos. EN CONSTRUCCIÓN.", "terminal.contab2": "Hoy solo para Linux. Quiero hacerla nativa en Windows también.", "terminal.contab3": "Abre su código en GitHub desde la tarjeta 📊.", "terminal.desconocido": "No reconocí '{cmd}'. Prueba 'help'.", "ui.sonidoOff": "♫ sonido: OFF", "ui.sonidoOn": "♫ sonido: ON", "modal.ficha": "proyecto", "modal.enConstruccion": "EN CONSTRUCCIÓN", "modal.anio": "año", "modal.abrirDemo": "ABRIR DEMO ↗", "modal.verCodigo": "VER CÓDIGO ↗", "card.demoCta": "VER DETALLES", "card.wipCta": "VER CÓDIGO Y ESTADO", "card.ficticia": "DEMO FICTICIA", "modal.avisoDemoTitulo": "Aviso", "modal.avisoDemo": "Negocio ficticio y datos de ejemplo: demo demostrativa.", "modal.paraQuien": "Para quién", "modal.queResuelve": "Qué resuelve", "modal.comoLoHace": "Cómo lo hace", "modal.hechoCon": "Hecho con", "modal.plataformas": "Plataformas", "modal.roadmap": "Roadmap", "contacto.etiqueta": "// línea abierta", "contacto.titulo": "¿TIENES ALGO EN MENTE?", "contacto.texto": "Una tienda, un restaurante, un colegio o una idea rara a las 3 a.m. Cuéntame qué haces y qué quieres que logre tu página. Lo hablamos en claro.", "contacto.correo": "thczt.dev@gmail.com", "contacto.mailto": "mailto:thczt.dev@gmail.com", "contacto.btn": "ESCRÍBEME ✉", "contacto.btnWhatsapp": "WHATSAPP ↗", "contacto.btnMailto": "mailto:thczt.dev@gmail.com?subject=Hola%20thc_dev", "contacto.whatsapp": "+57 3203805194", "contacto.whatsappLink": "https://wa.me/573203805194", "contacto.discord": "@thc_dev", "contacto.instagram": "Proximamente", "contacto.sello": "PÁGINAS WEB A MEDIDA · BGA", "pie.inicio": "Diseñado y desarrollado por", "pie.nombre": "thc_dev", "pie.sitio": "thc_dev", "pie.ciudad": "Bucaramanga", "pie.estilo": "estilo Y2K underground / sk8", "contabilidad.bajada": "App de escritorio local para llevar ingresos, gastos, proyectos, contactos y reportes. Sin internet.", "contabilidad.aviso": "Hoy funciona **únicamente en Linux**. Quiero sacar también una **versión nativa en Windows**, pero todavía no está lista: por eso se muestra aquí como proyecto en camino, no como una demo terminada.", "contabilidad.texto1": "Una app de escritorio para llevar el dinero de un negocio pequeño en un solo lugar: **ingresos, gastos, proyectos pendientes, clientes y reportes**. Todo se guarda en tu computador, sin depender de internet ni de cuentas en la nube.", "contabilidad.texto2": "Los montos se manejan en **peso colombiano** y la interfaz es oscura, con acento azul pastel y espacio de sobra para leer sin cansarse.", "contabilidad.paso1": "**Hoy:** funciona en Linux con sus seis áreas y los datos guardados en el computador.", "contabilidad.paso2": "**En camino:** una versión nativa en Windows, sin depender de WSL ni de una máquina virtual.", "contabilidad.paso3": "**Antes de darla por terminada:** probar la instalación y el respaldo de datos en ambos sistemas.", "contab.pasoRepo": "**Código abierto:** el proyecto está en GitHub; desde aquí puedes ver el avance y dejar una estrella.", "contab.volver": "← volver al hub", "contab.titulo": "THC Contabilidad", "contab.repoBoton": "VER CÓDIGO EN GITHUB ↗", "contab.repoLink": "https://github.com/thczt-dev/thc-contabilidad", "contab.chip1": "En construcción", "contab.chip2": "Solo Linux", "contab.chip3": "Sin internet", "contab.chip4": "Peso colombiano", "contab.chip5": "2026", "contab.alerta": "⚠ En construcción · no es una demo web", "contab.h2Para": "Para qué sirve", "contab.h2Modulos": "Módulos", "contab.tablaPestana": "Pestaña", "contab.tablaFuncion": "Función", "contab.mod1n": "Resumen", "contab.mod1d": "Indicadores del mes, balance, últimos movimientos, vencimientos y gráfico.", "contab.mod2n": "Movimientos", "contab.mod2d": "Ingresos y gastos con búsqueda, filtros, edición y borrado.", "contab.mod3n": "Proyectos", "contab.mod3d": "Cliente, estado, prioridad, fechas, presupuesto y vencimientos.", "contab.mod4n": "Calendario", "contab.mod4d": "Vista mensual, puntos de color, detalle por día y resumen del mes.", "contab.mod5n": "Contactos", "contab.mod5d": "Clientes y proveedores con NIT, teléfono, correo y dirección.", "contab.mod6n": "Reportes", "contab.mod6d": "Balances, resumen mensual, categorías y exportación CSV.", "contab.h2Calendario": "El calendario", "contab.cal1a": "Rejilla de 42 días (lunes a domingo) con navegación ◀ / ▶ y botón", "contab.cal1b": ". Cada día puede mostrar hasta cuatro indicadores:", "contab.calIngresos": "Ingresos", "contab.calGastos": "Gastos", "contab.calEntregas": "Entregas", "contab.calInicios": "Inicios", "contab.tooltip": "Al pasar el cursor aparece un tooltip con montos y proyectos; al hacer clic, un panel lateral muestra ingresos, gastos, neto, movimientos y proyectos de ese día. Abajo hay un resumen del mes.", "contab.h2Estado": "Estado y próximos pasos", "contab.pie": "thc_dev ✦ documentación de un proyecto en construcción"}</script>
   <script>
     (function () {
       "use strict";
@@ -1435,10 +1561,10 @@
 
       function updateCounts() {
         ["all", "negocios", "comunidad", "herramientas"].forEach(function (key) {
-          var el = document.querySelector('[data-count-for="' + key + '"]');
-          if (!el) return;
           var n = key === "all" ? state.projects.length : state.projects.filter(function (p) { return p.category === key; }).length;
-          el.textContent = String(n).padStart(2, "0");
+          document.querySelectorAll('[data-count-for="' + key + '"]').forEach(function (el) {
+            el.textContent = String(n).padStart(2, "0");
+          });
         });
       }
 
@@ -1838,8 +1964,50 @@
       updateCounts();
       render();
 
-      /* Si el servidor está activo, reemplazamos por los proyectos reales. */
-      (async function () {
+      /* ---------- detalles de la página ---------- */
+      var header = document.querySelector(".site-header");
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav a"));
+      var navSections = navLinks.map(function (a) {
+        return document.querySelector(a.getAttribute("href"));
+      }).filter(Boolean);
+
+      function onScroll() {
+        if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
+        var y = window.scrollY + 150;
+        var actual = null;
+        navSections.forEach(function (sec) { if (sec.offsetTop <= y) actual = sec; });
+        navLinks.forEach(function (a) {
+          a.classList.toggle("is-active", !!actual && a.getAttribute("href") === "#" + actual.id);
+        });
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      /* cinta deslizante: se repite el texto para que el bucle no tenga saltos */
+      var track = document.getElementById("marqueeTrack");
+      if (track && track.firstElementChild) {
+        for (var m = 0; m < 3; m++) track.appendChild(track.firstElementChild.cloneNode(true));
+      }
+
+      /* aparición suave de bloques al bajar */
+      if (!reduce && "IntersectionObserver" in window) {
+        var observa = new IntersectionObserver(function (entradas) {
+          entradas.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            e.target.classList.add("is-in");
+            observa.unobserve(e.target);
+          });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: .05 });
+        var bloques = document.querySelectorAll(".section__head, .window:not(.modal__window), .paso, .video-card, .faq__item, .paquete");
+        Array.prototype.forEach.call(bloques, function (el) {
+          el.classList.add("reveal");
+          observa.observe(el);
+        });
+      }
+
+      /* Si el servidor está activo, reemplazamos por los proyectos reales.
+         (Solo en local: en GitHub Pages no existe /__projects.) */
+      if (location.protocol !== "file:" && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) (async function () {
         try {
           var res = await fetch("/__projects", { cache: "no-store" });
           if (!res.ok) return;

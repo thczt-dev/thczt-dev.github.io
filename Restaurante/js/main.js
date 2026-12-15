@@ -1,6 +1,6 @@
 /* =========================================================
    SABOR & PUNTO — Sitio multipágina
-   Cabecera, pie y pedido se inyectan comocomponentes compartidos.
+   Cabecera, pie y pedido se inyectan como componentes compartidos.
    El pedido se guarda en localStorage y viaja entre páginas.
    Autor: Diego Alejandro Tellez Tellez (thc.dev)
    ========================================================= */
@@ -24,19 +24,25 @@ document.addEventListener("DOMContentLoaded", () => {
      2. Componentes compartidos (cabecera, pie, pedido)
      ------------------------------------------------------- */
   const HEADER = `
-  <div class="demo-notice" role="note">DEMO FICTICIA · Negocio y datos de ejemplo, solo demostrativos. No es un restaurante real.</div>
+  <div class="demo-notice" role="note">
+    <span aria-hidden="true">✳</span>
+    Demo ficticia · Negocio y datos de ejemplo, solo demostrativos. No es un restaurante real.
+    <span aria-hidden="true">✳</span>
+  </div>
   <header class="site-header" id="siteHeader">
     <div class="header__inner">
       <a href="index.html" class="brand" aria-label="Sabor & Punto — inicio">
         <span class="brand__mark" aria-hidden="true">✳</span>
-        <span class="brand__name">Sabor <em>&amp;</em> Punto</span>
-        <span class="brand__sub">COCINA DE MESA · BUCARAMANGA</span>
+        <span class="brand__text">
+          <span class="brand__name">Sabor <em>&amp;</em> Punto</span>
+          <span class="brand__sub">Cocina de mesa · Bucaramanga</span>
+        </span>
       </a>
       <nav class="nav-pill" id="mainNav" aria-label="Navegación principal">
         <a href="index.html" data-nav="inicio">Inicio</a>
         <a href="carta.html" data-nav="carta">Carta</a>
         <a href="historia.html" data-nav="historia">Historia</a>
-        <a href="ubicacion.html" data-nav="ubicacion">Encontranos</a>
+        <a href="ubicacion.html" data-nav="ubicacion">Encuéntranos</a>
         <a href="contacto.html" data-nav="contacto">Contacto</a>
         <a class="nav-pill__wa js-wa" data-wa-message="¡Hola Sabor &amp; Punto! Quiero hacer un pedido 🍽️" href="https://wa.me/573000000000" target="_blank" rel="noopener noreferrer">Pedir</a>
       </nav>
@@ -49,22 +55,29 @@ document.addEventListener("DOMContentLoaded", () => {
   const FOOTER = `
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer__mark" aria-hidden="true">✳</div>
-      <a href="index.html" class="footer__brand">Sabor <em>&amp;</em> Punto</a>
-      <p class="footer__tagline">Cocina de mesa · Bucaramanga, Colombia</p>
-      <nav class="footer__links" aria-label="Enlaces del pie">
-        <a href="index.html">Inicio</a>
-        <a href="carta.html">Carta</a>
-        <a href="historia.html">Historia</a>
-        <a href="ubicacion.html">Encontranos</a>
-        <a href="contacto.html">Contacto</a>
-      </nav>
-      <p class="footer__credit">© <span id="year">2026</span> Sabor &amp; Punto · Diseñado por <strong>Diego Alejandro Tellez Tellez</strong> · <a href="https://thc.dev" target="_blank" rel="noopener noreferrer">thc.dev</a></p>
+      <div class="footer__top">
+        <div class="footer__brand-block">
+          <div class="footer__mark" aria-hidden="true">✳</div>
+          <a href="index.html" class="footer__brand">Sabor <em>&amp;</em> Punto</a>
+          <p class="footer__tagline">Cocina de mesa · Bucaramanga, Colombia</p>
+        </div>
+        <nav class="footer__links" aria-label="Enlaces del pie">
+          <a href="index.html">Inicio</a>
+          <a href="carta.html">Carta</a>
+          <a href="historia.html">Historia</a>
+          <a href="ubicacion.html">Encuéntranos</a>
+          <a href="contacto.html">Contacto</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__credit">© <span id="year">2026</span> Sabor &amp; Punto · Diseñado por <strong>Diego Alejandro Tellez Tellez</strong> · <a href="https://thc.dev" target="_blank" rel="noopener noreferrer">thc.dev</a></p>
+        <p class="footer__demo">Demo ficticia · Datos de ejemplo</p>
+      </div>
     </div>
   </footer>`;
 
   const ORDER_UI = `
-  <div class="order-bar" id="orderBar" hidden>
+  <div class="order-bar" id="orderBar">
     <div class="order-bar__pill">
       <span class="order-bar__count" id="orderCount">0 platos</span>
       <span class="order-bar__total" id="orderTotal">$ 0</span>
@@ -73,10 +86,10 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
   </div>
   <div class="overlay" id="sheetOverlay" hidden></div>
-  <div class="order-modal" id="orderSheet" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Tu pedido">
+  <div class="order-modal" id="orderSheet" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="orderSheetTitle">
     <button class="order-modal__close" id="sheetClose" type="button" aria-label="Cerrar pedido">&times;</button>
     <span class="ornament" aria-hidden="true">✳</span>
-    <h2>Tu pedido</h2>
+    <h2 id="orderSheetTitle">Tu pedido</h2>
     <p class="order-modal__sub">Revisa lo que elegiste antes de enviarlo.</p>
     <div class="order-modal__body" id="orderItems"></div>
     <div class="order-modal__foot">
@@ -95,7 +108,10 @@ document.addEventListener("DOMContentLoaded", () => {
   montar("[data-site-order]", ORDER_UI);
 
   document.querySelectorAll("#mainNav a[data-nav]").forEach((a) => {
-    a.classList.toggle("is-active", a.dataset.nav === PAGINA);
+    const activo = a.dataset.nav === PAGINA;
+    a.classList.toggle("is-active", activo);
+    if (activo) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
   });
 
   /* -------------------------------------------------------
@@ -188,7 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     dishGrid.innerHTML = visibles.map((plato) => `
       <article class="dish" data-id="${plato.id}">
-        <img class="dish__img" src="${imgUrl(plato.imagen)}" alt="${plato.nombre}" loading="lazy" />
+        <img class="dish__img" src="${imgUrl(plato.imagen)}" alt="${plato.nombre}" width="400" height="400" loading="lazy" decoding="async" />
         <h3 class="dish__name">${plato.nombre}</h3>
         <span class="dish__price">${money.format(plato.precio)}</span>
         <p class="dish__desc">${plato.descripcion}</p>
@@ -227,9 +243,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function resumenPedido() {
-    return Object.entries(pedido).map(([id, cantidad]) => ({
-      ...PLATOS.find((p) => p.id === id), cantidad
-    }));
+    return Object.entries(pedido)
+      .map(([id, cantidad]) => {
+        const plato = PLATOS.find((p) => p.id === id);
+        return plato ? { ...plato, cantidad } : null;
+      })
+      .filter(Boolean);
   }
 
   function renderPedido() {
@@ -308,26 +327,56 @@ document.addEventListener("DOMContentLoaded", () => {
   /* -------------------------------------------------------
      10. Modal centrado
      ------------------------------------------------------- */
+  let lastFocused = null;
+
   function setModal(open) {
     modal.classList.toggle("is-open", open);
     overlay.hidden = false;
     requestAnimationFrame(() => overlay.classList.toggle("is-visible", open));
-    modal.setAttribute("aria-hidden", String(!open));
     document.body.classList.toggle("no-scroll", open);
-    if (!open) {
+
+    if (open) {
+      lastFocused = document.activeElement;
+      modal.setAttribute("aria-hidden", "false");
+      requestAnimationFrame(() => {
+        if (modal.classList.contains("is-open")) modalClose.focus();
+      });
+    } else {
+      modal.setAttribute("aria-hidden", "true");
       overlay.addEventListener("transitionend", () => {
         if (!modal.classList.contains("is-open")) overlay.hidden = true;
       }, { once: true });
-      orderView.focus();
-    } else {
-      modalClose.focus();
+      const visible = (el) => el && document.contains(el) && el.checkVisibility &&
+        el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true });
+      const target = [lastFocused, orderView, document.querySelector(".site-header .brand")].find(visible);
+      if (target) target.focus();
     }
   }
 
+  // Mantén el foco dentro del diálogo mientras está abierto
+  modal.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab" || !modal.classList.contains("is-open")) return;
+    const focusables = [...modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+      .filter((el) => !el.disabled && el.getClientRects().length > 0);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
   // En carta.html el enlace abre el modal; en las demás va a la carta
   if (PAGINA === "carta") {
+    orderView.textContent = "Ver pedido";
     orderView.setAttribute("role", "button");
     orderView.setAttribute("tabindex", "0");
+    orderView.setAttribute("aria-haspopup", "dialog");
+    orderView.setAttribute("aria-controls", "orderSheet");
     orderView.addEventListener("click", (event) => { event.preventDefault(); setModal(true); });
     orderView.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setModal(true); }
@@ -362,17 +411,48 @@ document.addEventListener("DOMContentLoaded", () => {
      12. Formulario de contacto → WhatsApp
      ------------------------------------------------------- */
   if (contactForm) {
+    const campos = {
+      nombre: contactForm.querySelector("#contactoNombre"),
+      correo: contactForm.querySelector("#contactoCorreo"),
+      mensaje: contactForm.querySelector("#contactoMensaje")
+    };
+    const respuesta = document.getElementById("contactoRespuesta");
+
+    const marcar = (campo, invalido) => {
+      if (!campo) return;
+      const field = campo.closest(".field");
+      if (field) field.classList.toggle("is-invalid", invalido);
+      campo.setAttribute("aria-invalid", String(invalido));
+    };
+
+    Object.values(campos).forEach((campo) => {
+      if (!campo) return;
+      campo.addEventListener("input", () => {
+        marcar(campo, false);
+        if (respuesta.classList.contains("is-error")) {
+          respuesta.textContent = "";
+          respuesta.className = "form-msg";
+        }
+      });
+    });
+
     contactForm.addEventListener("submit", (event) => {
       event.preventDefault();
-      const nombre  = contactForm.querySelector("#contactoNombre").value.trim();
-      const correo  = contactForm.querySelector("#contactoCorreo").value.trim();
-      const mensaje = contactForm.querySelector("#contactoMensaje").value.trim();
-      const respuesta = document.getElementById("contactoRespuesta");
-
+      const nombre = campos.nombre.value.trim();
+      const correo = campos.correo.value.trim();
+      const mensaje = campos.mensaje.value.trim();
       const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
+
+      marcar(campos.nombre, !nombre);
+      marcar(campos.correo, !emailValido);
+      marcar(campos.mensaje, !mensaje);
+
       if (!nombre || !emailValido || !mensaje) {
         respuesta.textContent = "Completa tu nombre, un correo válido y el mensaje.";
         respuesta.className = "form-msg is-error";
+        const primero = [campos.nombre, campos.correo, campos.mensaje]
+          .find((campo) => campo && campo.getAttribute("aria-invalid") === "true");
+        if (primero) primero.focus();
         return;
       }
 
@@ -381,6 +461,7 @@ document.addEventListener("DOMContentLoaded", () => {
       respuesta.textContent = "¡Listo! Abrimos WhatsApp con tu mensaje.";
       respuesta.className = "form-msg is-success";
       contactForm.reset();
+      Object.values(campos).forEach((campo) => marcar(campo, false));
     });
   }
 
@@ -392,10 +473,21 @@ document.addEventListener("DOMContentLoaded", () => {
     menuToggle.classList.toggle("is-open", open);
     menuToggle.setAttribute("aria-expanded", String(open));
     menuToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    if (!open && mainNav.contains(document.activeElement)) menuToggle.focus();
   }
 
   menuToggle.addEventListener("click", () => setMenu(!mainNav.classList.contains("is-open")));
   mainNav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+
+  document.addEventListener("click", (event) => {
+    if (!mainNav.classList.contains("is-open")) return;
+    if (mainNav.contains(event.target) || menuToggle.contains(event.target)) return;
+    setMenu(false);
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 900 && mainNav.classList.contains("is-open")) setMenu(false);
+  });
 
   window.addEventListener("scroll", () => {
     header.classList.toggle("is-scrolled", window.scrollY > 20);
