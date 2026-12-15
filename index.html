@@ -795,6 +795,95 @@
     .section__head .eyebrow::after { content: ""; width: 34px; height: 1px; background: currentColor; opacity: .5; }
     .section__head h2 { text-wrap: balance; }
 
+    /* capas retro */
+    .scan {
+      position: fixed; inset: 0; z-index: 9989; pointer-events: none; opacity: .22;
+      background: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 1px, transparent 1px 3px);
+    }
+
+    /* numeración editorial de secciones */
+    main { counter-reset: sec; }
+    main > section.section { counter-increment: sec; }
+    .section__head h2::before {
+      content: counter(sec, decimal-leading-zero) " / ";
+      font-family: "VT323", monospace; font-size: .5em; vertical-align: .16em;
+      color: var(--violet); letter-spacing: .06em;
+    }
+
+    /* código de barras del hero */
+    .hero__barcode {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--muted); font: 400 .8rem/1 "VT323", monospace; letter-spacing: .22em;
+    }
+    .hero__barcode::before {
+      content: ""; width: 96px; height: 24px; opacity: .75;
+      background: repeating-linear-gradient(90deg, var(--pink) 0 2px, transparent 2px 4px, var(--pink) 4px 5px, transparent 5px 9px, var(--pink) 9px 12px, transparent 12px 14px);
+    }
+
+    /* tarjetas de proyecto como ventanas */
+    .project-card { padding: 0; }
+    .project-card__bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 7px 12px; border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, #25313d, #141920 62%, #1d2630);
+      font: 400 .82rem/1 "VT323", monospace; letter-spacing: .06em; color: #d2e0ef;
+    }
+    .project-card__dots { display: inline-flex; gap: 5px; }
+    .project-card__dots i { display: block; width: 7px; height: 7px; border-radius: 1px; background: #46535f; }
+    .project-card__dots i:first-child { background: var(--pink); }
+    .project-card__dots i:nth-child(2) { background: var(--gold); }
+    .project-card__dots i:last-child { background: var(--cyan); }
+    .project-card__body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 22px; }
+    .project-card__num { font-size: 2.6rem; line-height: .8; color: transparent; -webkit-text-stroke: 1px var(--accent); opacity: .65; }
+
+    /* paquetes como tickets */
+    .paquete { border-style: dashed; }
+    .paquete--destacado { border-style: solid; }
+    .paquete__price {
+      display: inline-block; align-self: flex-start; padding: 3px 9px;
+      border: 1px dashed var(--violet); color: var(--pink); transform: rotate(-1.5deg);
+    }
+
+    /* marca gigante en el pie */
+    .footer-word {
+      margin-top: 20px;
+      font-family: "Anton", Impact, sans-serif;
+      font-size: clamp(3.4rem, 13vw, 10rem); line-height: .82; text-align: center;
+      color: transparent; -webkit-text-stroke: 1px rgba(169,199,245,.22);
+      letter-spacing: .04em; user-select: none; pointer-events: none;
+    }
+
+    /* numeración de la tira de videos */
+    .videos__grid { counter-reset: vid; }
+    .video-card { counter-increment: vid; flex-basis: 210px; }
+    .video-card figcaption strong::before { content: counter(vid, decimal-leading-zero) " · "; color: var(--violet); }
+
+    /* más carácter */
+    .checker { animation: checker-slide 12s linear infinite; }
+    @keyframes checker-slide { to { background-position: 18px 0; } }
+    .chrome { font-size: clamp(3.1rem, 7.4vw, 6.4rem); }
+    .section__head h2, .about h2, .contact h2 { font-size: clamp(2.3rem, 6vw, 4.2rem); }
+    .brand::after { content: "▌"; margin-left: 2px; color: var(--pink); font-size: .85em; animation: blink 1.2s steps(1) infinite; }
+
+    /* movimiento con intención */
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .btn { transition: transform 160ms var(--ease-out), box-shadow 220ms var(--ease-out), border-color 160ms ease, background 160ms ease; }
+    .project-card { transition: transform 160ms var(--ease-out), border-color 200ms ease, box-shadow 200ms ease; }
+    .video-card { transition: border-color 200ms ease, transform 200ms var(--ease-out); }
+    .paquete { transition: border-color 200ms ease, transform 200ms var(--ease-out); }
+    .paquete:hover { transform: translateY(-3px); }
+    .reveal { transition: opacity 480ms ease, transform 600ms var(--ease-out); }
+    .modal__window { animation: modal-in 220ms var(--ease-out); }
+    @keyframes modal-in { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+    .filter:active, .tarifa-tab:active, .tarifa-btn:active, .terminal__hints button:active, .sound-btn:active { transform: scale(.97); }
+    @media (hover: none) {
+      .btn:hover, .video-card:hover, .tarifa-card:hover, .paquete:hover { transform: none; }
+      .project-card:hover { --ty: 0px; }
+    }
+
     @media (max-width: 900px) {
       .about, .contact__box { grid-template-columns: 1fr; }
       .paquetes__grid { grid-template-columns: 1fr; }
@@ -928,6 +1017,7 @@
   <div class="grip" aria-hidden="true"></div>
   <div class="checker" aria-hidden="true"></div>
   <div class="noise" aria-hidden="true"></div>
+  <div class="scan" aria-hidden="true"></div>
   <div class="sparkles" id="sparkles" aria-hidden="true"></div>
 
   <header class="site-header">
@@ -982,6 +1072,7 @@
           </figure>
           <p class="photo-caption" data-texto="hero.fotoLugar">bucaramanga · colombia</p>
           <div class="photo-tags" aria-hidden="true"><span data-texto="hero.tag1">SK8ER</span><span data-texto="hero.tag2">CODE</span><span data-texto="hero.tag3">DEV</span></div>
+          <div class="hero__barcode" aria-hidden="true">THC-DEV · BGA · 2026</div>
         </div>
       </div>
 
@@ -1295,6 +1386,7 @@
   <footer>
     <div class="container">
       <p><span data-texto="pie.inicio">Diseñado y desarrollado por</span> <strong data-texto="pie.nombre">thc_dev</strong> · <span data-texto="pie.sitio">thc_dev</span> · <span data-texto="pie.ciudad">Bucaramanga</span> · <span data-texto="pie.estilo">estilo Y2K underground / sk8</span> · <span data-year>2026</span></p>
+      <div class="footer-word" aria-hidden="true">THC_DEV</div>
     </div>
   </footer>
 
@@ -1530,6 +1622,11 @@
           return '<article class="project-card' + (wip ? " project-card--wip" : "") + '" tabindex="0" role="button" ' +
             'aria-label="Ver detalles de ' + esc(p.name) + (wip ? " (en construcción)" : "") + (p.demo ? " (demo ficticia)" : "") + (p.private ? " (privado)" : "") + '" ' +
             'data-index="' + esc(state.projects.indexOf(p)) + '" style="--accent:' + esc(p.accent) + '">' +
+            '<div class="project-card__bar" aria-hidden="true">' +
+              '<span>' + esc(String(p.folder || "proyecto").replace(/\s+/g, "_")) + '.exe</span>' +
+              '<span class="project-card__dots"><i></i><i></i><i></i></span>' +
+            '</div>' +
+            '<div class="project-card__body">' +
             '<div class="project-card__top">' +
               '<span class="project-card__num">' + String(i + 1).padStart(2, "0") + "</span>" +
               '<span class="project-card__emoji" aria-hidden="true">' + esc(p.emoji) + "</span>" +
@@ -1544,6 +1641,7 @@
               return "<span>" + esc(t) + "</span>";
             }).join("") + "</div>" +
             '<span class="project-card__cta">' + (wip ? txt("card.wipCta", "VER CÓDIGO Y ESTADO") : txt("card.demoCta", "VER DETALLES")) + ' <b aria-hidden="true">↗</b></span>' +
+            "</div>" +
           "</article>";
         }).join("");
 
@@ -1999,8 +2097,10 @@
           });
         }, { rootMargin: "0px 0px -8% 0px", threshold: .05 });
         var bloques = document.querySelectorAll(".section__head, .window:not(.modal__window), .paso, .video-card, .faq__item, .paquete");
-        Array.prototype.forEach.call(bloques, function (el) {
+        Array.prototype.forEach.call(bloques, function (el, i) {
           el.classList.add("reveal");
+          el.style.transitionDelay = (i % 4) * 45 + "ms";
+          el.addEventListener("transitionend", function () { el.style.transitionDelay = ""; }, { once: true });
           observa.observe(el);
         });
       }
