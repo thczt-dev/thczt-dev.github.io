@@ -1,6 +1,6 @@
-# thc.dev
+# thc_dev
 
-Portafolio de Diego (thc.dev): hub Y2K underground/sk8 con demos de negocios, comunidades y la app de contabilidad en construcción.
+Portafolio de thc_dev: hub Y2K underground/sk8 con demos de negocios, comunidades y la app de contabilidad en construcción.
 
 **Sitio en vivo:** https://thczt-dev.github.io
 
@@ -16,7 +16,7 @@ El código de `THC Contabilidad` está en https://github.com/thczt-dev/thc-conta
 
 ## Actualizar los textos
 
-Los textos públicos se editan en `Portafolio Pagina/textos.txt` del proyecto original. Después de cambiarlos:
+Los textos públicos se editan en `Portafolio Pagina/textos.txt` del proyecto fuente. Después de cambiarlos:
 
 ```bash
 cd "/home/thczt/Documentos/Portafolio ThcDev/Portafolio Pagina"
