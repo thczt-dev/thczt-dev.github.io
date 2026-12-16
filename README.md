@@ -9,9 +9,9 @@ Portafolio de thc_dev: hub Y2K underground/sk8 con demos de negocios, comunidade
 - `index.html` — hub (textos ya horneados desde `textos.txt`).
 - `ThcFoto.webp` — retrato de la portada (WebP optimizado).
 - `videos/` — videos publicitarios de ejemplo (mp4 + posters).
-- `Ayni/`, `Restaurante/`, `barberia/`, `kds.clothesco/`, `la-oveja-negra/` — demos (la última es privada).
+- `Ayni/`, `Restaurante/`, `barberia/`, `kds.clothesco/` — demos del hub. La Oveja Negra se movió a la colección pública: https://thczt-dev.github.io/demos/
 
-`Sabor & Punto`, `NAVAJA NEGRA`, `NKS │ Streetwear` y `La Oveja Negra` son marcas ficticias; sus datos son de ejemplo y solo demostrativos.
+`Sabor & Punto`, `NAVAJA NEGRA` y `NKS │ Streetwear` son marcas ficticias; sus datos son de ejemplo y solo demostrativos.
 
 El código de `THC Contabilidad` está en https://github.com/thczt-dev/thc-contabilidad
 
