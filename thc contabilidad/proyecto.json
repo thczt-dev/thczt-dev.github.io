@@ -1,0 +1,24 @@
+{
+  "name": "THC Contabilidad",
+  "description": "App de escritorio local para ingresos, gastos, proyectos, cobros (POS), contactos y reportes. Gratuita para Linux y Windows, sin internet ni licencias.",
+  "emoji": "📊",
+  "tags": [
+    "ESCRITORIO",
+    "SIN INTERNET",
+    "LINUX",
+    "WINDOWS",
+    "GRATUITO",
+    "PUNTO DE VENTA"
+  ],
+  "category": "herramientas",
+  "audience": "Personas y negocios pequeños en Colombia que necesitan llevar ingresos y gastos sin internet.",
+  "problem": "Llevar un control claro del dinero, los proyectos y sus plazos sin depender de servicios en la nube.",
+  "solution": "Una app local con interfaz oscura, punto de cobro con catálogo editable, descuentos e impuestos, reportes y un calendario de movimientos y entregas. Todo se guarda en el computador.",
+  "accent": "#c3d7ef",
+  "year": "2026",
+  "status": "active",
+  "platform": "Linux y Windows.",
+  "roadmap": "Versión 1.2.1 disponible: Linux y Windows son gratuitos, con instalador para Windows y atajos de teclado.",
+  "url": "/thc%20contabilidad/",
+  "repo": "https://github.com/thczt-dev/thc-contabilidad"
+}
